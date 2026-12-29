@@ -12,9 +12,9 @@ public static partial class JCPlay {
         return Path.Combine(folder,"JCMods");
     }
     public static readonly string Home=ModDirectory();
-    static readonly string[] keys={"JCBH","JCSM","JCL","JCRR","JCAS","JCMIC","JCQOL","JCBP"};
-    static readonly int[][] opts={new[]{0,1},new[]{0,1},new[]{0,1,2},new[]{0,1,2,3},new[]{0,10,15,30},new[]{1,2,3,5},new[]{0,1},new[]{0,1}};
-    static readonly int[] flags={1,1,1,1,0,5,1,1};
+    static readonly string[] keys={"JCBH","JCSM","JCL","JCRR","JCAS","JCMIC","JCQOL","JCBP","JCCR"};
+    static readonly int[][] opts={new[]{0,1},new[]{0,1},new[]{0,1,2},new[]{0,1,2,3},new[]{0,10,15,30},new[]{1,2,3,5},new[]{0,1},new[]{0,1},new[]{0,1}};
+    static readonly int[] flags={1,1,1,1,0,5,1,1,1};
     public static readonly bool Fast, QoL;
     static bool solo,live;
     static float now;
@@ -31,15 +31,15 @@ public static partial class JCPlay {
             }
         } catch(IOException){}
         catch(UnauthorizedAccessException){}
-        Fast=flags[7]!=0;
+        LoadPerfConfig(); Fast=flags[7]!=0;
         QoL=flags[6]!=0;
     }
     public static void Tick(PlayerInventory player){
         if(!System.Object.ReferenceEquals(player,LP.Inventory))return;
         live=LP.Stats&&LP.Transform&&!LP.Stats.Dead;
-        if(!live)return;
+        if(profile)Measure(); if(!live)return;
         solo=!BoltNetwork.isRunning;
-        now=Time.realtimeSinceStartup;
+        now=Time.realtimeSinceStartup; RestoreSupplies();
         if(!System.Object.ReferenceEquals(owner,player)){owner=player;ResetSave();}
         if(solo && LP.IsInWorld) {
             try{AutoTick();}

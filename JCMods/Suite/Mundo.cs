@@ -47,7 +47,7 @@ public static partial class JCPlay {
         if(t>=nextTransfer && GameInput.GetButton(action)){nextTransfer=t+.13f;return true;}
         return false;
     }
-    public static float Power(float cost){return flags[2]>0&&solo?cost*.75f:cost;}
+    public static float Power(float cost){return flags[2]>0&&solo?cost/3f:cost;}
     public static float Beam(float intensity){
         return flags[2]>0&&live&&LP.IsInCaves?intensity*(flags[2]==1?1.2f:1.4f):intensity;
     }
@@ -61,4 +61,56 @@ public static partial class JCPlay {
     public static bool Regrow(bool option){return solo&&flags[3]>0?true:option;}
     public static int TreeDivisor(int old){return !solo||flags[3]<2?old:(flags[3]==2?5:3);}
     public static float Gather(float n){return solo&&flags[3]>1?n*flags[3]:n;}
+}
+
+public static partial class JCPlay {
+    struct Supply {
+        public TheForest.Items.World.PickUp item;
+        public GameObject target;
+        public float due;
+    }
+    static readonly System.Collections.Generic.List<Supply> supplies=new System.Collections.Generic.List<Supply>();
+    static float nextSupply;
+    static bool CommonSupply(int id){
+        switch(id){
+            case 175: case 33: case 36: case 54: case 79: case 109:
+            case 49: case 89: case 280: case 83: case 41: case 31:
+            case 98: case 99: case 100:
+                return true;
+            default:return false;
+        }
+    }
+    public static bool CavePickup(TheForest.Items.World.PickUp p){
+        if(flags[8]==0 || BoltNetwork.isRunning || !LP.IsInCaves ||
+           p.GetType()!=typeof(TheForest.Items.World.PickUp) || !CommonSupply(p._itemId) ||
+           p._infinite || p._poolManagerDespawnCreature || p._useSkinAnimalRoutine ||
+           p._spawnAfterPickupPrefab || p._spawnAfterPickupPrefab2 || p._fakeArrowPickup ||
+           p._hideIfAlreadyOwned || p._destroyIfAlreadyOwned || p._bodyAutoCollect || p._unparentArrows)return false;
+        var obj=p._destroyTarget;
+        if(!obj || !obj.activeInHierarchy || !p.transform.IsChildOf(obj.transform))return false;
+        var body=p.GetComponentInParent<Rigidbody>();
+        if(body && !body.isKinematic)return false;
+        if(obj.GetComponentsInChildren<TheForest.Items.World.PickUp>(true).Length!=1)return false;
+        p.GrabExit();
+        p.Used=true;
+        obj.SetActive(false);
+        supplies.Add(new Supply{item=p,target=obj,due=Time.time+300f});
+        return true;
+    }
+    static void RestoreSupplies(){
+        if(supplies.Count==0)return;
+        if(!solo){supplies.Clear();return;}
+        float t=Time.time;
+        if(t<nextSupply && nextSupply-t<=1f)return;
+        nextSupply=t+1f;
+        bool inside=LP.IsInCaves;
+        for(int i=supplies.Count-1;i>=0;i--){
+            Supply s=supplies[i];
+            if(!s.target || !s.item){supplies.RemoveAt(i);continue;}
+            if(inside && t<s.due && !s.target.activeSelf)continue;
+            supplies.RemoveAt(i);
+            s.item.Used=false;
+            if(!s.target.activeSelf)s.target.SetActive(true);
+        }
+    }
 }

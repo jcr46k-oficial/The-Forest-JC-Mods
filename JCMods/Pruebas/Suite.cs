@@ -15,7 +15,7 @@ using Mono.Cecil;
 using Mono.Cecil.Cil;
 using System.Diagnostics;
 using Op=Mono.Cecil.Cil.OpCodes;
-public class Compare {
+public partial class Compare {
  static BindingFlags flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static;
  static Assembly engine;
  static object Blank(Type t) {
@@ -130,7 +130,7 @@ public class Compare {
     il.InsertBefore(first,Instruction.Create(Op.Stloc,bloom.Body.Variables[4]));
     il.InsertBefore(first,Instruction.Create(Op.Call,m.ImportReference(typeof(Compare).GetMethod("Levels"))));
     il.InsertBefore(first,Instruction.Create(Op.Stloc,bloom.Body.Variables[11]));
-    Scene22(m);return Load(m);
+    Observe25(m);Scene22(m);Regions24(m);Redirect(Get(m,"Ceto.ImageBlur","DownSample"),"WaterPass");Redirect(Get(m,"Ceto.ImageBlur","FourTapCone"),"Cone");return Load(m);
  }
  static readonly Dictionary<string,int> ids=new Dictionary<string,int>();
  static int lookups;
@@ -146,7 +146,7 @@ public class Compare {
        if(old.Body.Instructions.Select(i=>i.ToString()).SequenceEqual(m.Body.Instructions.Select(i=>i.ToString())))continue;
        RuntimeHelpers.PrepareMethod(img.ManifestModule.ResolveMethod(k).MethodHandle);verified++;
     }
-    Assert(verified==58,"cambios "+verified); Console.WriteLine("JIT con motor simulado: "+verified+" metodos OK");
+    Assert(verified==90,"cambios "+verified); Console.WriteLine("JIT con motor simulado: "+verified+" metodos OK");
  }
  static List<string> Grids(Assembly a){
     var t=a.GetType(grid);var g=Blank(t);
@@ -428,6 +428,132 @@ public class Compare {
     Assert(Enemies(old,false).SequenceEqual(Enemies(now,true)),"Distancias");
     Console.WriteLine("2000 escenarios de IA, 7 lecturas de posicion reducidas a 2 o 3");
  }
+static object lastWater;
+ static int taps;
+ public static void WaterPass(object src,object dst){
+    Assert(ReferenceEquals(lastWater,src)&&!ReferenceEquals(src,dst)&&live.Contains(dst),"agua: destino");
+    lastWater=dst;
+ }
+ public static void Cone(object src,object dst,int i){
+    Assert(i==taps++&&live.Contains(src),"agua: orden"); WaterPass(src,dst);
+ }
+ public static void FinishWater(object src,object dst){
+    Assert(ReferenceEquals(src,lastWater)&&live.Contains(src)&&!live.Contains(dst),"agua: final");
+    lastWater=dst;
+ }
+ static void WaterCases(Assembly image,Type play,bool reuse){
+    var t=image.GetType("Ceto.ImageBlur");var obj=Blank(t);
+    Set(obj,"m_blurMaterial",Blank(engine.GetType("UnityEngine.Material")));
+    Set(obj,"<BlurMode>k__BackingField",Enum.ToObject(t.GetNestedType("BLUR_MODE",BindingFlags.Public|BindingFlags.NonPublic),2));
+    Set(play,"experimental",reuse);
+    for(int i=0;i<=12;i++){
+        live.Clear();sizes.Clear();taps=peak=0;
+        Set(obj,"<BlurIterations>k__BackingField",i);
+        object src=Blank(engine.GetType("UnityEngine.RenderTexture"));sizes[src]=new[]{1600,900};lastWater=src;
+        t.GetMethod("Blur",flags).Invoke(obj,new[]{src});
+        Assert(ReferenceEquals(src,lastWater)&&taps==i&&live.Count==0&&peak==(i==0?0:2),"agua fugas");
+        Assert(sizes.Count==(i==0?1:reuse?3:i+2),"agua temporales "+sizes.Count+" i="+i+" reuse="+reuse+" mods="+string.Join(";", AppDomain.CurrentDomain.GetAssemblies().Where(x=>x.GetName().Name=="JCForest").Select(x=>x.Location).ToArray()));
+    }
+    Set(play,"experimental",false);
+ }
+ static void Verify24(Assembly companion,Assembly old,Assembly current){
+    var api=companion.GetType("JCPlay");
+    var summary=(Func<float[],string>)Delegate.CreateDelegate(typeof(Func<float[],string>),api.GetMethod("Summary"));
+    Assert(summary(Enumerable.Repeat(20f,4096).ToArray()).StartsWith("4096,50.000,20.000"),"metricas");
+    var skip=(Func<int,int,int,bool>)Delegate.CreateDelegate(typeof(Func<int,int,int,bool>),api.GetMethod("CanSkip"));
+    int skips=0;
+    for(int mode=0;mode<4;mode++)for(int f=0;f<240;f++)for(int step=1;step<=10;step++){
+        bool omitted=skip(mode,f,step);
+        Assert(omitted==(mode==3 || (mode==1&&f>3&&f%step!=0)),"sombra");
+        if(omitted)skips++;
+    }
+    var lookup=(Func<int,int,int>)Delegate.CreateDelegate(typeof(Func<int,int,int>),api.GetMethod("LightKey"));
+    string[] p={"_LightColor","_LightPosition","_LightType","_LightFakeReflection","_LightSpotDirection","_LightProjectTexture"};
+    int start=lookups;
+    for(int loop=0;loop<100;loop++)for(int i=0;i<6;i++)for(int j=1;j<=20;j++){
+        int id=lookup(i,j);Assert(id==ids[p[i]+j],"luz");
+    }
+    Assert(lookups-start==120,"cache");
+    Console.WriteLine("12000 accesos, 120 conversiones. 9600 casos de sombras, "+skips+" omisiones validas.");
+    var t=companion.GetType("JCFreeSlots");var slots=Activator.CreateInstance(t);
+    var add=(Action<int>)Delegate.CreateDelegate(typeof(Action<int>),slots,t.GetMethod("Add"));
+    var take=(Action<int>)Delegate.CreateDelegate(typeof(Action<int>),slots,t.GetMethod("RemoveFirst"));
+    var peek=(Func<int,int>)Delegate.CreateDelegate(typeof(Func<int,int>),slots,t.GetMethod("First"));
+    var clear=(Action)Delegate.CreateDelegate(typeof(Action),slots,t.GetMethod("Clear"));
+    var list=new List<int>();var random=new Random(24);
+    for(int i=0;i<100000;i++){
+        if(i%2048==0){clear();list.Clear();}
+        if(list.Count==0||random.Next(3)>0){list.Add(i);add(i);}
+        else {Assert(peek(0)==list[0],"orden FIFO");take(0);list.RemoveAt(0);}
+    }
+    Console.WriteLine("100000 operaciones FIFO OK");
+    WaterCases(old,api,false);WaterCases(current,api,false);WaterCases(current,api,true);
+    Console.WriteLine("Agua: 39 casos, orden y liberaciones correctos. Pico de dos temporales.");
+    foreach(int n in new[]{32,256,2048,8192}){
+        clear();list.Clear();
+        for(int i=0;i<n;i++){add(i);list.Add(i);}
+        var before=new List<double>();var after=new List<double>();var timer=new Stopwatch();
+        for(int round=0;round<9;round++)for(int turn=0;turn<2;turn++){
+            bool fast=(round+turn)%2==0;
+            int check=0;timer.Restart();
+            if(fast)for(int j=0;j<100000;j++){int id=peek(0);take(0);add(id);check+=id;}
+            else for(int j=0;j<100000;j++){int id=list[0];list.RemoveAt(0);list.Add(id);check+=id;}
+            timer.Stop();GC.KeepAlive(check);
+            if(round!=0)(fast?after:before).Add(timer.Elapsed.TotalMilliseconds);
+        }
+        before.Sort();after.Sort();Console.WriteLine("FIFO n="+n+" lista/cola ms por 100k: "+((before[3]+before[4])/2).ToString("F3")+" / "+((after[3]+after[4])/2).ToString("F3"));
+    }
+ }
+ static int alerts;
+ static object sourceTransform;
+ static List<float> rays=new List<float>();
+ public static object SelfTransform(){return sourceTransform;}
+ public static bool Active(){return true;}
+ public static void Alert(){alerts++;}
+ public static void RecordPoint(object vectorValue){
+    foreach(var name in new[]{"x","y","z"})rays.Add((float)Read(vectorValue,name));
+ }
+ static void Mock24(ModuleDefinition u){
+    Redirect(Get(u,"UnityEngine.Component","get_transform"),"SelfTransform");
+    Redirect(Get(u,"UnityEngine.GameObject","get_activeSelf"),"Active");
+    Redirect(Get(u,"UnityEngine.Time","get_time"),"DeltaTime");
+ }
+ static void Regions24(ModuleDefinition m){
+    var callback=Reset(Get(m,"animalSoundDetect","checkSoundAlert"));
+    callback.Emit(Op.Call,m.ImportReference(typeof(Compare).GetMethod("Alert")));callback.Emit(Op.Ret);
+    var fn=Get(m,"ForceLocalPosZero","LateUpdate");
+    var ops=fn.Body.Instructions;
+    var end=ops.Where(i=>i.OpCode==Op.Stfld&&((FieldReference)i.Operand).Name=="pos").Take(2).ToArray();
+    var start=ops.Where(i=>i.OpCode==Op.Bne_Un).Take(2).Select(i=>i.Next).ToArray();
+    var proc=fn.Body.GetILProcessor();
+    Slice(fn,start[0],end[1].Next);
+    while(end[0].Next!=start[1])proc.Remove(end[0].Next);
+    foreach(var store in end){
+        proc.InsertBefore(store,Instruction.Create(Op.Dup));
+        proc.InsertBefore(store,Instruction.Create(Op.Box,((FieldReference)store.Operand).FieldType));
+        proc.InsertBefore(store,Instruction.Create(Op.Call,m.ImportReference(typeof(Compare).GetMethod("RecordPoint"))));
+    }
+ }
+ static float[] CheckOrigins(Assembly img,bool optimized){
+    nodes.Clear();points.Clear();children.Clear();rays.Clear();
+    var ray=Blank(img.GetType("ForceLocalPosZero"));sourceTransform=Node(0,0,0,0);Set(ray,"tr",sourceTransform);
+    var test=ray.GetType().GetMethod("LateUpdate",flags);
+    positions=0;
+    for(int i=0;i<1000;i++){points[0]=Vec(-i,i/3f,i*.23f);test.Invoke(ray,null);}
+    Assert(positions==(optimized?2000:6000)&&rays.Count==6000,"rayos");
+    var control=Blank(img.GetType("mutantController"));Set(img.GetType("TheForest.Utils.Scene"),"MutantControler",control);
+    var go=engine.GetType("UnityEngine.GameObject");
+    foreach(string name in new[]{"activeWorldCannibals","activeBabies"}){
+        var list=(IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(go));list.Add(null);list.Add(Blank(go));Set(control,name,list);
+    }
+    remote=Node(0,0,0,0);points[0]=Vec(0,0,0);
+    var sound=Blank(img.GetType("animalSoundDetect"));var update=sound.GetType().GetMethod("Update",flags);
+    alerts=positions=0;
+    for(int i=0;i<100;i++){Set(sound,"checkEnemyTimer",0f);points[1]=Vec(i,0,0);update.Invoke(sound,null);}
+    Assert(alerts==50&&positions==(optimized?400:450),"alertas "+alerts+" / "+positions);
+    return rays.ToArray();
+ }
+
  static int Main(string[] args) {
     try {
        string dir=args[0];
@@ -437,7 +563,7 @@ public class Compare {
          using(var u=ModuleDefinition.ReadModule(Path.Combine(dir,"UnityEngine.dll"),rp))
          using(var a=ModuleDefinition.ReadModule(args[1],rp))
          using(var b=ModuleDefinition.ReadModule(args[2],rp)){
-             SetupEngine(u);Engine22(u);Redirect(Get(u,"UnityEngine.Shader","PropertyToID"),"ShaderId");engine=Load(u);vector=engine.GetType("UnityEngine.Vector3");
+             SetupEngine(u);Mock24(u);Engine25(u);ZeroResult(Get(u,"UnityEngine.RenderTexture","get_format")); Redirect(u.GetType("UnityEngine.Graphics").Methods.Single(f=>f.Name=="Blit"&&f.Parameters.Count==2&&f.Parameters[1].ParameterType.Name=="RenderTexture"),"FinishWater");Engine22(u);Redirect(Get(u,"UnityEngine.Shader","PropertyToID"),"ShaderId");engine=Load(u);vector=engine.GetType("UnityEngine.Vector3");
              var deps=new Dictionary<string,Assembly>();
              AppDomain.CurrentDomain.AssemblyResolve+=delegate(object sender,ResolveEventArgs e){
                 var n=new AssemblyName(e.Name).Name;if(n=="UnityEngine")return engine;
@@ -446,8 +572,8 @@ public class Compare {
                 if(!deps.ContainsKey(n))deps[n]=Assembly.Load(File.ReadAllBytes(path));
                 return deps[n];
              };
-             var img=Assembly.Load(File.ReadAllBytes(args[2])); deps["Assembly-CSharp"]=img; var companion=Assembly.Load(File.ReadAllBytes(args[3])); deps["JCForest"]=companion; Jit(img,a,b); foreach(var method in companion.GetType("JCPlay").GetMethods(flags).Where(z=>z.DeclaringType.Name=="JCPlay" && !z.ContainsGenericParameters)) RuntimeHelpers.PrepareMethod(method.MethodHandle); Console.WriteLine("JIT JCPlay OK");
-             var old=ForTest(a);var now=ForTest(b);Verify22(old,now);
+             var img=Assembly.Load(File.ReadAllBytes(args[2])); deps["Assembly-CSharp"]=img; var companion=Assembly.Load(File.ReadAllBytes(args[3])); deps["JCForest"]=companion; CheckPasses25(a,b);Jit(img,a,b); foreach(var method in companion.GetType("JCPlay").GetMethods(flags).Where(z=>z.DeclaringType.Name=="JCPlay" && !z.ContainsGenericParameters)) RuntimeHelpers.PrepareMethod(method.MethodHandle); Console.WriteLine("JIT JCPlay OK");
+             var old=ForTest(a);var now=ForTest(b);Verify22(old,now);Verify25(old,now);Verify24(companion,old,now);Assert(CheckOrigins(old,false).SequenceEqual(CheckOrigins(now,true)),"origen");Console.WriteLine("2000 origenes identicos y 50 alertas correctas");
              Assert(Grids(old).SequenceEqual(Grids(now)),"cuadricula");
              var v=Lod(old); Assert(v.SequenceEqual(Lod(now)),"LOD");
              Console.WriteLine("Visibilidad identica en 900 fotogramas y "+v.Count+" casos de LOD");

@@ -1,11 +1,37 @@
-﻿JC MODS 2.2  /  THE FOREST  /  WINDOWS x64
+Si usas JCBV anterior, ejecuta su Desinstalar.cmd antes de copiar esta actualización.
+Conserva las carpetas Respaldo y Guardados y tus archivos INI personalizados.
+Después de actualizar JC Mods puedes instalar JCBV 1.1.1 y abrir el diagnóstico con F8.
+La versión 2.5 reutiliza los arreglos de proyección de la atmósfera y reduce las
+consultas de cámara, iluminación de vegetación y posprocesamiento.
+
+JCBP 2.5. Consulta Informe-2.5.md y Banco-de-pruebas.md en JCBP-Better Performance.
+Perfil predeterminado sin cambios de calidad. Agua experimental y diagnósticos desactivados en JCMods\JCBP.ini.
+
+JC MODS 2.5  /  THE FOREST  /  WINDOWS x64
 
 Esta versión conserva la interfaz y el mapa originales de The Forest.
 Se retiraron las ventanas y avisos de JC Mods, la barra de estadísticas,
 el mapa de marcadores, el buscador y las fracciones de capacidad.
 No se asignan teclas a esas funciones. El inventario ampliado sigue activo.
 
-JCBP 2.2 reduce trabajo repetido en la hierba, la animación y la IA.
+JCCR - Cave Respawn
+En un jugador, los suministros compatibles recogidos en cuevas vuelven
+al salir de ellas o tras cinco minutos de juego, lo que suceda antes.
+Incluye dinamita, pilas, tela, cuerda, bengalas, medicamentos y alimentos.
+Se reutiliza el objeto de la escena. El temporizador se mantiene en memoria.
+Quedan fuera las recogidas especiales, los objetos con física dinámica y
+los grupos que comparten varios puntos de recogida. No recupera objetos
+ya eliminados del guardado antes de instalar esta versión.
+Para desactivarlo, cierra el juego y cambia JCCR a 0 en JCMods\Opciones.ini.
+
+JCL - Los modos 1 y 2 consumen un tercio de la batería original en
+un jugador. El modo 0 conserva el consumo del juego.
+
+JCBP - La versión 2.3 reutiliza 221 identificadores en 332 llamadas.
+Se amplió la cobertura de sol, niebla, nubes, agua y vegetación.
+Conserva los efectos y los niveles de calidad elegidos en el menú.
+
+JCBP también reduce trabajo repetido en la hierba, la animación y la IA.
 Conserva los ajustes gráficos, la densidad y la distancia de dibujo.
 
 USO Y RESTAURACIÓN

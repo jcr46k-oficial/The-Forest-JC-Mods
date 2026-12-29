@@ -35,6 +35,10 @@ $profiles=@{
     '000' = '3FCB3958D5C6A04C16B010A056BC0798EC4E1A4705CDC1E974D70BA2FB5C1C59'
 }
 $legacy=@{
+    'B5FEA0A9DAD065A667466249EB2F1CA1440588097A1421924A4B2872217B1992' = '151'
+    '418DFC1A86A7D6C0D68BB7A22E3B7D75070C40E7B8DF77CF43694C14A398563E' = '151'
+    'CEA92E904DE3254615299DC0B51D40876D38A3413872220761B18E1309AE6936' = '151'
+    'DFAAD3B4BE7072C744F30DE35CA101E3CA5FF2DB38696B8A4557A2B7EA4BF215' = '051'
     '95B4601A738EF11DC7EF70FE3163A84684F722960120AB125FA700C63F36CE43' = '151'
     'A7F46C91DBEC6C9529E96018E68C1661D77315731923B04F0FB3F34227396CD5' = '151'
     '2AC2214D543D429B08743699EA05EFCCE0ED6A1232A12D9CF78D34EABC862C3C' = '051'
@@ -53,7 +57,7 @@ $legacy=@{
 $sources=@{
     'JCMods\Codigo\JC.cs' = '7AAA22FF8FC88A86081002E68E35A44D6F7C6BBB1B4FEE6A0A6AA278F8DE02C3'
     'JCBP-Better Performance\Codigo\IrisXe.cs' = '95819391F9EFDFBAC7CDBA89214E1F0FE8F2424C4E15F6EFB288458EBD46BB40'
-    'JCBP-Better Performance\Codigo\JCBP.cs' = '2438EF571192A5D64E597DD1F8229317ACD79BAF311DE7927222E32153F59299'
+    'JCBP-Better Performance\Codigo\JCBP.cs' = 'AC0B118875CE68F286890BE63B7174A64935AE2A518161FAA021A9FAA3FCD4D7'
     'JCBP-Better Performance\Codigo\RenderMod.cs' = '37773EAEA485B12DE271DAA9FF34C6B6492FD9A2811C8611A56FCB5CD57D800A'
     'JCQOL-Quality of Life\Codigo\JCQOL.cs' = 'D957BD52A6638B0987DED8AEA90D4C09F6CD0F77AF700DEB1477F42F7DE03C58'
     'JCMIC-More item Cap\Codigo\JCMIC.cs' = '06C9356EB48E2211FB962D8FE3D1D28204F6C993DA64A821A8745ADB3FC150DC'
@@ -87,7 +91,7 @@ function Get-JCProfile([string]$Hash) {
 function Show-JCProfile([string]$Hash) {
     $key=Get-JCProfile $Hash
     if($legacy.ContainsKey($Hash)){
-        Write-Host "Version anterior a JC Mods 2.2. Perfil equivalente $key."
+        Write-Host "Version anterior a JC Mods 2.5. Perfil equivalente $key."
         return
     }
     $bp=if($key[0] -eq '1'){'activo'}else{'desactivado'}
@@ -97,20 +101,21 @@ function Show-JCProfile([string]$Hash) {
     Write-Host "JCMIC-More item Cap.      $mic"
     Write-Host "JCQOL-Quality of Life     $qol"
 }
-$next=@{'1'='CEA92E904DE3254615299DC0B51D40876D38A3413872220761B18E1309AE6936';'0'='DFAAD3B4BE7072C744F30DE35CA101E3CA5FF2DB38696B8A4557A2B7EA4BF215'}
-$prepared=@{'151'='846E1D3580B49EF05C7FE748F5988F96C4DE183671A22E6798C103222D38E4C5';'051'='5102FD09ACF712F934ADF36C8F41D8B102E71F1360F8D94B35ACC55CE775F654'}
+$next=@{'1'='2EF1CA3222971165F9036953E1B0C2924D472ED26C15D519BD408CE662AFB4F3';'0'='A24E2F862432540E12BC8E6DD4113F5627FFFC665BA2A19BB865266823691BA7'}
+$prepared=@{'151'='B4211CB3B5A982B7C4C405AE79A8DFE697CFFA25A7A1EF2759246A02D5B1DF16';'051'='5102FD09ACF712F934ADF36C8F41D8B102E71F1360F8D94B35ACC55CE775F654'}
 $runtime=Join-Path $managed 'JCForest.dll'
 $record=Join-Path $safe 'JCForest.sha256'
 $prior=Join-Path $safe 'Antes-de-Suite.dll.bak'
 $ini=Join-Path $PSScriptRoot 'Opciones.ini'
-$values=[ordered]@{JCBH=1;JCSM=1;JCL=1;JCRR=1;JCAS=0;JCMIC=5;JCQOL=1;JCBP=1}
+$values=[ordered]@{JCBH=1;JCSM=1;JCL=1;JCRR=1;JCAS=0;JCMIC=5;JCQOL=1;JCBP=1;JCCR=1}
 $extra=@{
-    'Codigo\Enlazar.cs' = '98A90491088418CE67A5F00DD8CFB53C7EE4A6EDF8B2EA25EC19321E3AE388A3'
+    'Suite\Perf24.cs' = '400689F43FEAFF12EF26B5995B202B4C8D95F05ED9BBEDC655B2919741A6B078'
+    'Codigo\Enlazar.cs' = 'D56D041E0FE87212FF7F501F7AD6422F4C54DCCA5B1ACB1BB9093FEA44B4508C'
     'Suite\Inventario.cs' = 'B8761472DC849F29233A92BB9545E741C0C6EE0B31F8531A079B01C137F61695'
     'Suite\JCAS.cs' = 'E161E2BDA3FB175C7BFB5C1071ADC0EFC34BC66D4001C703656F48524B108FE8'
     'Suite\JCBP.cs' = 'B5DF28243C00B605182760F624AB99180A6AA5E1BD7A3079C7D463FD2DD852E5'
-    'Suite\Mundo.cs' = '5DB7241A11A28785D3EE7E103BFEDF3BEC9A4F8A1D1670086B2C537737DE48BD'
-    'Suite\Opciones.cs' = 'F089E5E77367BCD69D027B36EBA7B7CCB04E65064886BD71307A994FCBC2C5D2'
+    'Suite\Mundo.cs' = '1253B3CD92C68904897272BB586B137B847A9C8562FE557675EC18964681EE6D'
+    'Suite\Opciones.cs' = '7E08B64E4FA13C4B43CC5EC8A1B193170EEC8CCB71493C4DFA6EB707BAE73423'
 }
 function Get-JCBase([string]$hash) {
     if($hash -eq $next['1']){return '1'}
@@ -125,12 +130,12 @@ function Show-JCSuite([string]$hash){
     $perf=Get-JCBase $hash
     if($perf -eq ''){Show-JCProfile $hash;return}
     Assert-JCFile $runtime ([IO.File]::ReadAllText($record).Trim())
-    Write-Host "JC Mods 2.2   |   Interfaz original"
+    Write-Host "JC Mods 2.5   |   Interfaz original"
     $bp=if($perf -eq '1'){'activo'}else{'desactivado'}
     Write-Host "JCBP-Better Performance   $bp"
     Write-Host "JCMIC-More item Cap.      $($values.JCMIC)x"
     Write-Host "JCQOL $($values.JCQOL)   JCL $($values.JCL)"
-    Write-Host "JCBH $($values.JCBH)    JCSM $($values.JCSM)    JCRR $($values.JCRR)    JCAS $($values.JCAS) min"
+    Write-Host "JCBH $($values.JCBH)    JCSM $($values.JCSM)    JCRR $($values.JCRR)    JCAS $($values.JCAS) min    JCCR $($values.JCCR)"
 }
 function Invoke-JCMods {
     foreach($folder in @($PSScriptRoot,$data,$managed)){Assert-JCFolder $folder}
@@ -228,7 +233,11 @@ function Invoke-JCMods {
             }
             Assert-JCFile $inputFile $prepared[$baseKey]
             $tool=Join-Path $work 'Enlazar.exe'
-            & $compiler /nologo /target:exe /platform:x64 /optimize+ /main:Enlazar "/reference:$lib" "/out:$tool" (Join-Path $PSScriptRoot 'Codigo\Enlazar.cs') (Join-Path $root 'JCBP-Better Performance\Codigo\IrisXe.cs')
+            $perfPatch=Join-Path $root 'JCBP-Better Performance\Codigo\Perf24.cs'
+            Assert-JCFile $perfPatch 'E779EB781207CC210ABA45D2BDA9AD71EFBB0A48D33954CC679100FCDAC61D36'
+            $extraPatch=Join-Path $root 'JCBP-Better Performance\Codigo\Perf25.cs'
+            Assert-JCFile $extraPatch '07C5CED6D959DF678AC22A70BDE3F6C0C199B41CDC26E0550D401B8521C8AF6D'
+            & $compiler /nologo /target:exe /platform:x64 /optimize+ /main:Enlazar "/reference:$lib" "/out:$tool" (Join-Path $PSScriptRoot 'Codigo\Enlazar.cs') (Join-Path $root 'JCBP-Better Performance\Codigo\IrisXe.cs') $perfPatch $extraPatch
             if($LASTEXITCODE){throw 'Error del compilador de extensiones.'}
             & $tool $inputFile $plugin $candidate $managed $perf
             if($LASTEXITCODE){throw 'Error de enlace.'}

@@ -1,7 +1,21 @@
-﻿JCBP-Better Performance
+Si usas JCBV anterior, ejecuta su Desinstalar.cmd antes de copiar esta actualización.
+Conserva las carpetas Respaldo y Guardados y tus archivos INI personalizados.
+Después de actualizar JC Mods puedes instalar JCBV 1.1.1 y abrir el diagnóstico con F8.
+La versión 2.5 reutiliza los arreglos de proyección de la atmósfera y reduce las
+consultas de cámara, iluminación de vegetación y posprocesamiento.
+
+JCBP 2.5. Consulta Informe-2.5.md y Banco-de-pruebas.md en JCBP-Better Performance.
+Perfil predeterminado sin cambios de calidad. Agua experimental y diagnósticos desactivados en JCMods\JCBP.ini.
+
+JCBP-Better Performance
 
 Integra las mejoras de Optimizacion e IrisXe 2.0 y amplía el trabajo de
 optimización. Mantiene las opciones gráficas que elijas en el menú.
+
+NOVEDADES DE JC MODS 2.3
+JCBP - La versión 2.3 reutiliza 221 identificadores en 332 llamadas.
+Se amplió la cobertura de sol, niebla, nubes, agua y vegetación.
+Conserva los efectos y los niveles de calidad elegidos en el menú.
 
 NOVEDADES DE JC MODS 2.2
 
@@ -24,8 +38,8 @@ Pruebas locales con llamadas nativas de Unity simuladas
 MEJORAS ACUMULADAS
 
 El motor convertía los mismos nombres de propiedades de materiales y
-shaders a números repetidamente. JCBP calcula 112 identificadores al
-primer uso y los reutiliza en 161 puntos del código de atmósfera, agua,
+shaders a números repetidamente. JCBP calcula 221 identificadores al
+primer uso y los reutiliza en 332 puntos del código de atmósfera, agua,
 escarcha, iluminación y renderizado. Se comprueba que cada función con
 nombre llamaba a la misma función numérica. Los identificadores se
 calculan de nuevo al iniciar el juego.

@@ -19,3 +19,16 @@
 .vs/
 bin/
 obj/
+
+
+# Public installer defaults, JCBV loader and licensed dependency.
+!/JCMods/JCBP.ini
+!/JCBV-Better Visuals/JCBV.ini
+!/JCBV-Better Visuals/Bin/
+!/JCBV-Better Visuals/Bin/JCBV.dll
+!/JCBV-Better Visuals/Bin/Mono.Cecil.dll
+!/JCBV-Better Visuals/Bin/EnlazarVisual.exe
+/JCBV-Better Visuals/Respaldo/
+/JCBV-Better Visuals/Compilacion-*/
+/JCBV-Better Visuals/*.csv
+/JCBV-Better Visuals/*.png

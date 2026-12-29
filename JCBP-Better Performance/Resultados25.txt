@@ -1,0 +1,38 @@
+JCBP 2.5. Simulacion .NET Framework x64. Sin medicion de FPS ni GPU en partida.
+Base 2.4 -> 2.5 y JCBV enlazado. Interruptor de rendimiento comprobado en ambos sentidos.
+Base de GitHub 2.2 -> 2.5 -> 2.5 con JCBV 1.1.1 -> restauracion original. Hashes correctos.
+
+UI nativa: 91 metodos originales. Sin interfaz adicional, mapa de JC ni contadores personalizados.
+5x passed 7113 checks across 48 targeted stacks and excluded IDs.
+JCBP 2.5 | Orden de operaciones graficas comprobado en 7 rutas. 16 enlaces de Sunshine verificados.
+JIT con motor simulado: 90 metodos OK
+JIT JCPlay OK
+24576 matrices de hierba identicas byte a byte
+192 combinaciones de estado y contenido, mismo orden de dibujo
+3000 actualizaciones de articulaciones, 6000 enumeradores antes y 0 ahora
+2000 escenarios de IA, 7 lecturas de posicion reducidas a 2 o 3
+JCBP 2.5 | 3600 matrices identicas en 1200 llamadas y 3 componentes. 2400 arrays -> 6, dos por instancia.
+12000 accesos, 120 conversiones. 9600 casos de sombras, 4071 omisiones validas.
+100000 operaciones FIFO OK
+Agua: 39 casos, orden y liberaciones correctos. Pico de dos temporales.
+FIFO n=32 lista/cola ms por 100k: 1.760 / 1.248
+FIFO n=256 lista/cola ms por 100k: 3.052 / 1.276
+FIFO n=2048 lista/cola ms por 100k: 12.400 / 1.311
+FIFO n=8192 lista/cola ms por 100k: 76.070 / 1.312
+2000 origenes identicos y 50 alertas correctas
+Cuadricula: 173020 distancias, 636322 comparaciones de orden
+Cuadricula: 103981 distancias, 373380 comparaciones de orden
+Visibilidad identica en 900 fotogramas y 105000 casos de LOD
+Particulas: 360 lecturas y 360 escrituras
+Particulas: 48 lecturas y 48 escrituras
+Bloom, 5 niveles: 10 temporales simultaneas
+Bloom, 5 niveles: 6 temporales simultaneas
+Particulas y pases de bloom equivalentes. 16 niveles de piramide verificados.
+
+JCBV 1.1.1. Perfiles de fabrica.
+Panel OK | 60 FPS, 16.67 ms, 1 % bajo 10 FPS tras 3 pausas, retorno a 30 FPS
+NaturalLite | 18009 estados OK | cenitB 0.23938 sueloB 0.16968 saturacion 0.9863 blanco 18.2829
+NaturalEnhanced | 18009 estados OK | cenitB 0.25241 sueloB 0.15560 saturacion 0.9810 blanco 18.5679
+Experimental | 18009 estados OK | cenitB 0.25241 sueloB 0.15560 saturacion 0.9810 blanco 18.5679
+Vanilla | 18009 estados OK | cenitB 0.20588 sueloB 0.20588 saturacion 1.0000 blanco 17.5500
+Pruebas .NET x64 superadas. No incluyen renderizado del juego.

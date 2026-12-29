@@ -1,0 +1,24 @@
+# JCBV-Better Visuals 1.1.1
+
+Actualización de compatibilidad con JC Mods 2.5. Se amplían las comprobaciones de la base y se adapta el enlace para conservar las optimizaciones de la atmósfera. Se verificaron en una copia las dos posiciones del interruptor de JCBP y la vuelta al original. El código de dibujo del panel y los perfiles son los de 1.1. Las secciones siguientes documentan las entregas previas.
+
+# JCBV-Better Visuals 1.1
+
+- Panel de diagnóstico opcional en juego. F8 para mostrar u ocultar, Mayús + F8 para cambiar de vista.
+- Historial de picos, lectura de FPS, tiempo de cuadro y 1 % bajo. Contexto de renderizado, cámara y mundo sin cambiar el HUD habitual.
+- Se reutiliza el enlace de atmósfera existente y el enlazador 1.0. Sin nuevas modificaciones en Assembly-CSharp.dll. El gestor de la suite reconoce la biblioteca actualizada.
+- Pruebas de tiempo de cuadro con muestras sintéticas y preparación JIT de los métodos del panel.
+
+# JCBV-Better Visuals 1.0
+
+- Primera versión independiente de JCBP-Better Performance.
+- Estado ambiental compartido para sol, cielo, luz indirecta, niebla, nubes y reflejos.
+- Ajuste de transmisión y especular de vegetación AFS. Exposición diurna y ajuste local de la LUT nativa. Curva Neutral condicionada a HDR lineal.
+- Reutilización local de coeficientes atmosféricos y de la luz del horizonte sin retener datos de otras escenas.
+- Perfiles Natural Lite, Natural Enhanced, Experimental y Vanilla. Experimental permanece apagado de fábrica.
+- Instalación reversible con comprobación de firmas, respaldo y adaptación específica de JC Mods 2.4. Compatibilidad con las propiedades de shader identificadas por número en JCBP.
+- Validación aislada de código, registro opcional de tiempos y herramientas de análisis de muestras y capturas.
+
+## Pendiente de evaluación
+
+Medición dentro del juego en gráficos integrados, validación visual de las transiciones, ajuste selectivo de materiales húmedos y revisión del filtrado de sombra si se observan defectos. Experimental prueba una mezcla de verdes del 5.6 % y un aumento del 3.6 % del parámetro de recorte de blancos en Neutral HDR lineal.

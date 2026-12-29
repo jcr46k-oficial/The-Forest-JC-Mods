@@ -1,0 +1,136 @@
+Metodos con cuerpo 38094 -> 38101
+Cambio System.Void SetupAdvancedFoliageShader::afsSetupTerrainEngine()#0
+Cambio System.Void SetupAdvancedFoliageShader::UpdateLightingForClassicBillboards()#0
+Cambio System.Void SetupAdvancedFoliageShader::UdpateSHLightingforBillboards()#0
+Cambio System.Void TheForestAtmosphere::UpdateShaderParameters(UnityEngine.Camera)#0
+Cambio System.Void TheForestAtmosphere::Update()#0
+Cambio System.Void Frost::Update()#0
+Cambio System.Void Frost::OnRenderImage(UnityEngine.RenderTexture,UnityEngine.RenderTexture)#0
+Cambio System.Void Ceto.Ocean::Update()#0
+Cambio System.Void Ceto.OverlayManager::RenderWaveOverlays(UnityEngine.Camera,Ceto.WaveOverlayData)#0
+Cambio System.Void Ceto.PlanarReflection::RenderReflectionFor(UnityEngine.Camera,UnityEngine.Camera,Ceto.OceanCameraSettings)#0
+Cambio System.Void Ceto.WaveSpectrum::Update()#0
+Cambio System.Void Ceto.WaveSpectrum::GenerateSlopes(System.Single)#0
+Cambio System.Void Ceto.WaveSpectrum::GenerateDisplacement(System.Single)#0
+Cambio System.Void Ceto.WaveSpectrum::GenerateFoam(System.Single)#0
+Cambio System.Void Ceto.UnderWater::Update()#0
+Cambio System.Void Ceto.UnderWater::RenderOceanDepth(UnityEngine.GameObject)#0
+Cambio System.Void Ceto.ImageBlur::Blur(UnityEngine.RenderTexture)#0
+Cambio System.Void CoopMutantTransformDelayer::Update()#0
+Cambio System.Boolean CoopSteamCloud::ShouldUseCloud()#0
+Cambio System.Boolean CoopSteamCloud::CloudSave(System.String,System.Byte[])#0
+Cambio System.Void ForceLocalPosZero::LateUpdate()#0
+Cambio System.Void animalSoundDetect::Update()#0
+Cambio System.Void creatureVis::Update()#0
+Cambio System.Void dummyAnimatorControl::Update()#0
+Cambio System.Void mutantAI::Update()#0
+Cambio System.Void mutantAnimatorControl::Update()#0
+Cambio System.Void mutantVis::Update()#0
+Cambio System.Void particleController::LateUpdate()#0
+Cambio System.Void playerAnimatorControl::Update()#0
+Cambio System.Void LOD_Manager::Update()#0
+Cambio System.Int32 LOD_Settings::GetLOD(UnityEngine.Vector3,System.Int32)#0
+Cambio System.Void TheForest.Graphics.WaterEngine::RenderUnderWater(TheForest.Graphics.Water,UnityEngine.Camera,UnityEngine.Transform,UnityEngine.RenderTexture,UnityEngine.RenderTexture)#0
+Cambio System.Void UnityEngine.PostProcessing.BloomComponent::Prepare(UnityEngine.RenderTexture,UnityEngine.Material,UnityEngine.Texture)#0
+Cambio UnityEngine.RenderTexture UnityEngine.PostProcessing.RenderTextureFactory::Get(UnityEngine.RenderTexture)#0
+Cambio System.Void UnityEngine.PostProcessing.RenderTextureFactory::Release(UnityEngine.RenderTexture)#0
+Cambio System.Void RTPFogUpdate::Refresh(System.Boolean)#0
+Cambio UnityEngine.RenderTexture ScionEngine.DepthOfField::CreateTiledData(UnityEngine.RenderTexture,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single)#0
+Cambio System.Boolean TheForest.Buildings.Creation.Craft_Structure::GetBuildInputDown()#0
+Cambio System.Void KeepAboveTerrain::Update()#0
+Cambio System.Void LogHolder::Update()#0
+Cambio System.Void TheForest.Buildings.World.MultiHolder::RockContentUpdate(TheForest.Buildings.World.MultiHolder/ContentTypes&)#0
+Cambio System.Void TheForest.Buildings.World.MultiHolder::StickContentUpdate(TheForest.Buildings.World.MultiHolder/ContentTypes&)#0
+Cambio System.Void TheForest.Buildings.World.MultiHolder::LogContentUpdate(TheForest.Buildings.World.MultiHolder/ContentTypes&)#0
+Cambio System.Void TheForest.Buildings.World.MultiItemHolder::Update()#0
+Cambio System.Void TheForest.Buildings.World.RainCollector::Update()#0
+Cambio System.Void TheForest.Buildings.World.TreesapSource::AddRandomAmount()#0
+Cambio System.Void CullDistanceManager::Update()#0
+Cambio System.Void DeferredShadingCamera::OnRenderImage(UnityEngine.RenderTexture,UnityEngine.RenderTexture)#0
+Cambio System.Void DeferredShadingCamera::MultiBlit(UnityEngine.RenderTexture,UnityEngine.RenderTexture[],UnityEngine.Material,System.Int32)#0
+Cambio System.Void Fish::LateUpdate()#0
+Cambio System.Void HeadLookController::LateUpdate()#0
+Cambio System.Void HudGui::ShowItemInfoViewDelayed(TheForest.Items.Inventory.InventoryItemView,UnityEngine.Renderer,System.Boolean)#0
+Cambio System.Void ImageEffectOptimizer::Update()#0
+Cambio System.Int32 TheForest.Items.Inventory.InventoryItem::get_MaxAmount()#0
+Cambio System.Void TheForest.Items.Inventory.PlayerInventory::Update()#0
+Cambio System.Int32 TheForest.Items.Inventory.PlayerInventory::GetMaxAmountOf(System.Int32)#0
+Cambio System.Void TheForest.Items.World.BatteryBasedLight::Update()#0
+Cambio System.Void TheForest.Items.World.BatteryBasedLight::SetIntensity(System.Single)#0
+Cambio System.Void TheForest.Items.World.PickUp::Collect()#0
+Cambio System.Void PlayerStats::Update()#0
+Cambio System.Void ShelterTrigger::CheckRegrowTrees()#0
+Cambio System.Void SkylightingAndGICamera::OnPreRender()#0
+Cambio System.Void StreamScrolling::LateUpdate()#0
+Cambio System.Void AfsWindFake::afsLightingSettings()#0
+Cambio System.Void AfsWindFake::afsUpdateWind()#0
+Cambio System.Void TheForest.Utils.CullingGrid::Update()#0
+Cambio System.String TheForest.Utils.SaveSlotUtils::GetLocalSlotPath()#0
+Cambio System.Void Atmosphere::OnRenderImage(UnityEngine.RenderTexture,UnityEngine.RenderTexture)#0
+Cambio System.Void Atmosphere::Update()#0
+Cambio System.Boolean SunshineCamera::get_ShadowsActive()#0
+Cambio System.Void SunshineCamera::RenderCascades()#0
+Cambio System.Void SunshineCamera::ConfigureShaders()#0
+Cambio System.Void SunshineCamera::OnPostProcess(UnityEngine.RenderTexture,UnityEngine.RenderTexture)#0
+Cambio System.Void SunshinePostprocess::OnPreCull()#0
+Cambio System.Void VolumetricClouds3.RaymarchedClouds::SetupShaderVariables()#0
+Cambio System.Void AdvancedTerrainGrass.GrassManager::.ctor()#0
+Cambio System.Void AdvancedTerrainGrass.GrassManager::Init()#0
+Cambio System.Void AdvancedTerrainGrass.GrassManager::BurstInit()#0
+Cambio System.Void AdvancedTerrainGrass.GrassManager::StateChangedMethod(UnityEngine.CullingGroupEvent)#0
+Cambio System.Void AdvancedTerrainGrass.GrassManager::DrawGrass()#0
+Cambio System.Single AdvancedTerrainGrass.GrassManager::InitCellContent(System.Int32)#0
+Cambio System.Single[] LocalMods.JCBP::Samples5(System.Int32,KeepAboveTerrain)#0
+Cambio System.Single[] LocalMods.JCBP::Samples6(System.Int32,KeepAboveTerrain)#0
+Cambio UnityEngine.Vector3[] LocalMods.JCBP::JointOffsets(System.Int32,HeadLookController)#0
+Cambio UnityEngine.RenderTexture[] LocalMods.JCBP::Targets(System.Int32,DeferredShadingCamera)#0
+Cambio UnityEngine.RenderBuffer[] LocalMods.JCBP::ColorBuffers(System.Int32,DeferredShadingCamera)#0
+Cambio System.Void LocalMods.JCBPShaderIds::.cctor()#0
+Cambio System.Int32 LocalMods.JCMICLimits::Expanded(System.Int32,System.Int32)#0
+Rutas distintas 88
+Callbacks 1072
+Transform.get_position 755 max 22 KeepAboveTerrain.Update
+Component.GetComponent 140 max 11 FPSTEMP.FixedUpdate
+GameObject.GetComponent 71 max 11 Craft_Item.Update
+String.Concat 44 max 13 OVRManager.Update
+MonoBehaviour.Invoke 38 max 4 playerAnimatorControl.Update
+Physics.Raycast 32 max 2 ForceLocalPosZero.LateUpdate
+Action.Invoke 17 max 12 OVRManager.Update
+RenderTexture.GetTemporary 14 max 6 DeferredShadingCamera.OnRenderImage
+List`1.GetEnumerator 14 max 3 AnimalSpawnController.Update
+Touch.get_position 14 max 11 TouchJoystick.Update
+UnityEvent.Invoke 11 max 8 Valve.VR.InteractionSystem.InteractableButtonEvents.Update
+Rigidbody.get_position 10 max 2 animalAnimatorControl.Update
+String.Format 10 max 2 IntervalTextureLogger.LateUpdate
+Renderer.get_materials 9 max 7 Valve.VR.InteractionSystem.SeeThru.Update
+Dictionary`2.GetEnumerator 8 max 2 Ceto.ProjectedGrid.Update
+GetKeyStateFunc.Invoke 7 max 3 UIInput.Update
+Transform.Find 5 max 1 alignMolotovFire.LateUpdate
+Object.FindObjectsOfType 4 max 1 Pathfinding.Examples.PathTypesDemo.Update
+IEnumerable`1.GetEnumerator 4 max 2 TheForest.UI.InputMappingIcons.Update
+ParticleSystem.GetParticles 2 max 1 particleController.LateUpdate
+Particle.get_position 2 max 2 raftFoamController.LateUpdate
+OnDragNotification.Invoke 2 max 2 UIScrollView.LateUpdate
+Collider.Raycast 2 max 1 ResolveHoleCollision.FixedUpdate
+Physics.OverlapSphere 2 max 1 ProtectCameraFromWallClip.LateUpdate
+Physics.RaycastAll 2 max 1 ProtectCameraFromWallClip.LateUpdate
+DoWorkDelegate.Invoke 2 max 2 WorkScheduler.Update
+Action`2.Invoke 2 max 1 JSONLevelSerializer/SerializationHelper.Update
+Renderer.get_sharedMaterials 2 max 1 SunshineRenderer.Update
+LinkedList`1.GetEnumerator 1 max 1 Ceto.OverlayManager.Update
+Resources.Load 1 max 1 netAnimatorSetup.Update
+Animation.GetEnumerator 1 max 1 ActiveAnimation.Update
+OnRenderCallback.Invoke 1 max 1 UIDrawCall.OnWillRenderObject
+OnCustomInput.Invoke 1 max 1 UICamera.Update
+GetAxisFunc.Invoke 1 max 1 UICamera.Update
+FloatDelegate.Invoke 1 max 1 UICamera.Update
+OnScreenResize.Invoke 1 max 1 UICamera.LateUpdate
+BoolGenerator.Invoke 1 max 1 OVRGearVrControllerTest/BoolMonitor.Update
+RenderCallback.Invoke 1 max 1 TheForest.Graphics.RenderProxy.OnWillRenderObject
+Action`1.Invoke 1 max 1 Rewired.UI.ControlMapper.Window.Update
+Func`1.Invoke 1 max 1 TheForest.Buildings.Creation.Craft_Structure.Update
+DeferredLight.get_position 1 max 1 DeferredShadingCamera.OnRenderImage
+UnityEvent`1.Invoke 1 max 1 MassDestructionSaveManager.Update
+SaveEntry.Load 1 max 1 SaveLoad.Update
+HashSet`1.GetEnumerator 1 max 1 OnlyInRangeManager.LateUpdate
+Plane.Raycast 1 max 1 SteamVR_GazeTracker.Update

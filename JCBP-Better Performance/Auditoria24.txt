@@ -1,0 +1,60 @@
+Metodos con cuerpo 38101 -> 38101
+Cambio System.Void Ceto.PlanarReflection::RenderReflectionFor(UnityEngine.Camera,UnityEngine.Camera,Ceto.OceanCameraSettings)#0
+Cambio System.Void Ceto.ImageBlur::Blur(UnityEngine.RenderTexture)#0
+Cambio System.Void ForceLocalPosZero::LateUpdate()#0
+Cambio System.Void animalSoundDetect::Update()#0
+Cambio System.Void DeferredShadingCamera::OnRenderImage(UnityEngine.RenderTexture,UnityEngine.RenderTexture)#0
+Cambio System.Boolean SunshineCamera::get_ShadowsActive()#0
+Cambio System.Void SunshineCamera::RenderCascades()#0
+Cambio System.Void AdvancedTerrainGrass.GrassManager::.ctor()#0
+Cambio System.Void AdvancedTerrainGrass.GrassManager::Init()#0
+Cambio System.Void AdvancedTerrainGrass.GrassManager::BurstInit()#0
+Cambio System.Void AdvancedTerrainGrass.GrassManager::StateChangedMethod(UnityEngine.CullingGroupEvent)#0
+Cambio System.Void AdvancedTerrainGrass.GrassManager::DrawGrass()#0
+Rutas distintas 12
+Callbacks 1072
+Transform.get_position 755 max 22 KeepAboveTerrain.Update
+Component.GetComponent 140 max 11 FPSTEMP.FixedUpdate
+GameObject.GetComponent 71 max 11 Craft_Item.Update
+String.Concat 44 max 13 OVRManager.Update
+MonoBehaviour.Invoke 38 max 4 playerAnimatorControl.Update
+Physics.Raycast 32 max 2 ForceLocalPosZero.LateUpdate
+Action.Invoke 17 max 12 OVRManager.Update
+RenderTexture.GetTemporary 14 max 6 DeferredShadingCamera.OnRenderImage
+List`1.GetEnumerator 14 max 3 AnimalSpawnController.Update
+Touch.get_position 14 max 11 TouchJoystick.Update
+UnityEvent.Invoke 11 max 8 Valve.VR.InteractionSystem.InteractableButtonEvents.Update
+Rigidbody.get_position 10 max 2 animalAnimatorControl.Update
+String.Format 10 max 2 IntervalTextureLogger.LateUpdate
+Renderer.get_materials 9 max 7 Valve.VR.InteractionSystem.SeeThru.Update
+Dictionary`2.GetEnumerator 8 max 2 Ceto.ProjectedGrid.Update
+GetKeyStateFunc.Invoke 7 max 3 UIInput.Update
+Transform.Find 5 max 1 alignMolotovFire.LateUpdate
+Object.FindObjectsOfType 4 max 1 Pathfinding.Examples.PathTypesDemo.Update
+IEnumerable`1.GetEnumerator 4 max 2 TheForest.UI.InputMappingIcons.Update
+ParticleSystem.GetParticles 2 max 1 particleController.LateUpdate
+Particle.get_position 2 max 2 raftFoamController.LateUpdate
+OnDragNotification.Invoke 2 max 2 UIScrollView.LateUpdate
+Collider.Raycast 2 max 1 ResolveHoleCollision.FixedUpdate
+Physics.OverlapSphere 2 max 1 ProtectCameraFromWallClip.LateUpdate
+Physics.RaycastAll 2 max 1 ProtectCameraFromWallClip.LateUpdate
+DoWorkDelegate.Invoke 2 max 2 WorkScheduler.Update
+Action`2.Invoke 2 max 1 JSONLevelSerializer/SerializationHelper.Update
+Renderer.get_sharedMaterials 2 max 1 SunshineRenderer.Update
+LinkedList`1.GetEnumerator 1 max 1 Ceto.OverlayManager.Update
+Resources.Load 1 max 1 netAnimatorSetup.Update
+Animation.GetEnumerator 1 max 1 ActiveAnimation.Update
+OnRenderCallback.Invoke 1 max 1 UIDrawCall.OnWillRenderObject
+OnCustomInput.Invoke 1 max 1 UICamera.Update
+GetAxisFunc.Invoke 1 max 1 UICamera.Update
+FloatDelegate.Invoke 1 max 1 UICamera.Update
+OnScreenResize.Invoke 1 max 1 UICamera.LateUpdate
+BoolGenerator.Invoke 1 max 1 OVRGearVrControllerTest/BoolMonitor.Update
+RenderCallback.Invoke 1 max 1 TheForest.Graphics.RenderProxy.OnWillRenderObject
+Action`1.Invoke 1 max 1 Rewired.UI.ControlMapper.Window.Update
+Func`1.Invoke 1 max 1 TheForest.Buildings.Creation.Craft_Structure.Update
+DeferredLight.get_position 1 max 1 DeferredShadingCamera.OnRenderImage
+UnityEvent`1.Invoke 1 max 1 MassDestructionSaveManager.Update
+SaveEntry.Load 1 max 1 SaveLoad.Update
+HashSet`1.GetEnumerator 1 max 1 OnlyInRangeManager.LateUpdate
+Plane.Raycast 1 max 1 SteamVR_GazeTracker.Update

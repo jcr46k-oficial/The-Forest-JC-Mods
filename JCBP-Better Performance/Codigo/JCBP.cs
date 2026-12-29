@@ -72,7 +72,24 @@ static class JCBP
             "TheForestAtmosphere.Update","Frost.Update","Frost.OnRenderImage","Ceto.Ocean.Update",
             "Ceto.WaveSpectrum.Update","Ceto.UnderWater.Update","DeferredShadingCamera.OnRenderImage",
             "SkylightingAndGICamera.OnPreRender","Atmosphere.OnRenderImage","Atmosphere.Update",
-            "SunshinePostprocess.OnPreCull"
+            "SunshinePostprocess.OnPreCull",
+            "SunshineCamera.ConfigureShaders",
+            "SunshineCamera.OnPostProcess",
+            "TheForestAtmosphere.UpdateShaderParameters",
+            "Ceto.UnderWater.RenderOceanDepth",
+            "Ceto.WaveSpectrum.GenerateDisplacement",
+            "Ceto.WaveSpectrum.GenerateFoam",
+            "Ceto.WaveSpectrum.GenerateSlopes",
+            "TheForest.Graphics.WaterEngine.RenderUnderWater",
+            "AfsWindFake.afsUpdateWind",
+            "AfsWindFake.afsLightingSettings",
+            "RTPFogUpdate.Refresh",
+            "VolumetricClouds3.RaymarchedClouds.SetupShaderVariables",
+            "SetupAdvancedFoliageShader.afsSetupTerrainEngine",
+            "SetupAdvancedFoliageShader.UpdateLightingForClassicBillboards",
+            "SetupAdvancedFoliageShader.UdpateSHLightingforBillboards",
+            "Ceto.OverlayManager.RenderWaveOverlays",
+            "ScionEngine.DepthOfField.CreateTiledData"
         }){
             var split=fn.LastIndexOf('.');
             var m=JC.Find(fn.Substring(0,split),fn.Substring(split+1));

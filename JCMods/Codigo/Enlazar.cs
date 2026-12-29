@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 using O=Mono.Cecil.Cil.OpCodes;
-class Enlazar {
+partial class Enlazar {
  static ModuleDefinition g,rt;
  static TypeDefinition api;
  static readonly HashSet<string> changed=new HashSet<string>();
@@ -41,6 +41,15 @@ class Enlazar {
  static void Start(MethodDefinition m,params Instruction[] seq){Before(m,m.Body.Instructions[0],seq);}
  static void After(MethodDefinition m,int offset,params Instruction[] seq){Before(m,At(m,offset).Next,seq);}
  static void Gameplay(){
+    // Only divert the true result of MainEffect, never the full-inventory path.
+    var collect=Edit("TheForest.Items.World.PickUp","Collect");
+    var success=At(collect,312);
+    Check(success.OpCode==O.Brtrue && success.Operand==At(collect,328),"Recogida");
+    var ci=collect.Body.GetILProcessor();
+    var pick=A();success.Operand=pick;ci.Append(pick);
+    ci.Append(Call("CavePickup"));ci.Emit(O.Brfalse,At(collect,328));
+    ci.Emit(O.Ldarg_0);ci.Emit(O.Call,Find("TheForest.Items.World.PickUp","CollectBonuses"));ci.Emit(O.Ret);
+
     var expanded=Edit("LocalMods.JCMICLimits","Expanded");
     expanded.Body=new MethodBody(expanded);
     var il=expanded.Body.GetILProcessor();
@@ -218,7 +227,7 @@ class Enlazar {
     }
  }
  static void Perf(){
-    GrassDraw();GrassBuild();HeadJoints();EnemyPositions();
+    Perf25();Perf24();GrassDraw();GrassBuild();HeadJoints();EnemyPositions();
     int count=0,groups=0;
     foreach(string type in new[]{"TheForestAtmosphere","playerAnimatorControl","PlayerStats","Fish","mutantAnimatorControl","dummyAnimatorControl","mutantAI","CoopMutantTransformDelayer"}){
         var m=Find(type,type=="Fish"?"LateUpdate":"Update");

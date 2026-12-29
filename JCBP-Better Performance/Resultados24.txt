@@ -1,0 +1,22 @@
+JIT con motor simulado: 86 metodos OK
+JIT JCPlay OK
+24576 matrices de hierba identicas byte a byte
+192 combinaciones de estado y contenido, mismo orden de dibujo
+3000 actualizaciones de articulaciones, 6000 enumeradores antes y 0 ahora
+2000 escenarios de IA, 7 lecturas de posicion reducidas a 2 o 3
+12000 accesos, 120 conversiones. 9600 casos de sombras, 4071 omisiones validas.
+100000 operaciones FIFO OK
+Agua: 39 casos, orden y liberaciones correctos. Pico de dos temporales.
+FIFO n=32 lista/cola ms por 100k: 0.897 / 0.649
+FIFO n=256 lista/cola ms por 100k: 1.390 / 0.611
+FIFO n=2048 lista/cola ms por 100k: 5.549 / 0.568
+FIFO n=8192 lista/cola ms por 100k: 688.089 / 0.527
+2000 origenes identicos y 50 alertas correctas
+Cuadricula: 173020 distancias, 636322 comparaciones de orden
+Cuadricula: 103981 distancias, 373380 comparaciones de orden
+Visibilidad identica en 900 fotogramas y 105000 casos de LOD
+Particulas: 360 lecturas y 360 escrituras
+Particulas: 48 lecturas y 48 escrituras
+Bloom, 5 niveles: 10 temporales simultaneas
+Bloom, 5 niveles: 6 temporales simultaneas
+Particulas y pases de bloom equivalentes. 16 niveles de piramide verificados.
