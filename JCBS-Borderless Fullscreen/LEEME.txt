@@ -1,0 +1,55 @@
+JCBS-Borderless Fullscreen 1.0
+The Forest para Windows de 64 bits  |  Unity 5.6.5p4
+
+USO
+
+Con JCBS activo, abre TheForest.exe como siempre y deja marcada la opción
+Pantalla completa en el juego. Unity utilizará una ventana sin bordes que
+ocupa la pantalla. El escritorio conserva su modo de vídeo. La ventana
+seguirá visible al perder el foco.
+
+El mod respeta la resolución elegida en The Forest. Por ejemplo, se puede
+mantener el juego en 1366 × 768 con el escritorio en 1600 × 900. Al ampliar
+la imagen puede perderse algo de nitidez. JCBS no fuerza una resolución,
+una frecuencia de actualización ni una calidad gráfica concreta.
+
+INSTALACIÓN DESDE EL ZIP
+
+1. Cierra The Forest. Extrae la carpeta JCBS-Borderless Fullscreen junto
+   a TheForest.exe. Conserva la carpeta completa.
+2. Abre Activar.cmd. Se verifican la versión y la copia de seguridad.
+3. Inicia el juego normalmente. No necesitas dejar el instalador abierto.
+
+Estado.cmd comprueba el archivo del juego y muestra la resolución guardada
+si está disponible. Desactivar.cmd recupera el modo original. Para cambiar
+el modo, cierra y vuelve a abrir el juego. Estos controles son independientes
+del resto de JC Mods porque Unity lee esta configuración al arrancar.
+
+PRUEBA EN TU PANTALLA
+
+Con la opción Pantalla completa marcada, abre el menú del juego y pulsa
+la tecla Windows o Alt + Tab. Vuelve al juego. Comprueba que la imagen
+ocupe la pantalla sin marco y que el escritorio conserve su resolución.
+Un cambio de resolución dentro del juego aún puede interrumpir la imagen
+brevemente al reconstruir los recursos gráficos. Si hay una opción de
+inicio que fuerza el modo exclusivo, puede tener prioridad sobre JCBS.
+
+COMPATIBILIDAD Y RESTAURACIÓN
+
+JCBS solo modifica las opciones d3d9FullscreenMode, d3d11FullscreenMode y
+visibleInBackground de PlayerSettings en TheForest_Data\globalgamemanagers.
+Usa el modo Fullscreen Window del motor. No añade procesos permanentes,
+código de ejecución, DLL ni cambios en el registro. No modifica JC Mods,
+las partidas, la versión de 32 bits ni la edición VR.
+
+El respaldo globalgamemanagers.original se guarda junto al instalador.
+El mod reconoce únicamente la versión comprobada del archivo y su variante
+JCBS. Si una actualización sustituye el archivo, comprueba Estado.cmd antes
+de reactivar. No copies el respaldo antiguo sobre otra versión. Para quitar
+todos los mods, desactiva JCBS por separado antes de eliminar su carpeta.
+
+Referencias técnicas
+Manual de Unity 5.6, ajustes de pantalla para Windows
+https://docs.unity3d.com/560/Documentation/Manual/class-PlayerSettingsStandalone.html
+Esquema de PlayerSettings para Unity 5.6.5p4 en TypeTreeDumps
+https://github.com/AssetRipper/TypeTreeDumps/blob/main/StructsDump/release/5.6.5p4.dump

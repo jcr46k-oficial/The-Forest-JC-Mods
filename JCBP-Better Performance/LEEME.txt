@@ -1,0 +1,50 @@
+﻿JCBP-Better Performance
+
+Integra las mejoras de Optimizacion e IrisXe 2.0 y amplía el trabajo de
+optimización. Mantiene las opciones gráficas que elijas en el menú.
+
+NOVEDADES DE JC MODS 2.2
+
+La generación de hierba reutiliza coordenadas del terreno y productos de
+rotación, y aplica la escala al escribir la matriz de cada planta. Al
+dibujar una celda, el juego consulta su contenido una sola vez por elemento
+en las tres ramas optimizadas. Mantiene la densidad y el orden de dibujo.
+
+La animación de la cabeza accede al primer hijo de cada articulación si
+existe. Esto evita crear dos enumeradores por articulación y actualización.
+Al calcular altura, distancia y ángulo, los enemigos consultan las mismas
+posiciones dos o tres veces en total en vez de siete. Los valores se
+renuevan en cada cálculo. El ritmo de actualización de la IA se conserva.
+
+Pruebas locales con llamadas nativas de Unity simuladas
+  24.576 matrices de hierba idénticas byte a byte
+  192 casos de orden de dibujo y estado de celda
+  3.000 actualizaciones de articulaciones y 2.000 casos de IA
+
+MEJORAS ACUMULADAS
+
+El motor convertía los mismos nombres de propiedades de materiales y
+shaders a números repetidamente. JCBP calcula 112 identificadores al
+primer uso y los reutiliza en 161 puntos del código de atmósfera, agua,
+escarcha, iluminación y renderizado. Se comprueba que cada función con
+nombre llamaba a la misma función numérica. Los identificadores se
+calculan de nuevo al iniciar el juego.
+
+El cálculo de la altura de las construcciones reutiliza grupos de cinco
+y seis muestras. La animación reutiliza y limpia los vectores de las
+articulaciones. La cámara reutiliza los búferes de destinos y de color,
+y suelta las referencias temporales al acabar cada pasada. Los búferes
+son propios de cada componente y se redimensionan cuando hace falta.
+
+OTRAS MEJORAS
+
+Conserva las optimizaciones de color, agua, cielo, luz ambiental, sombras,
+visibilidad por celdas, distancias por capa, niveles de detalle, partículas,
+bloom y gestión de texturas temporales de antialiasing. El mod no impone
+resolución, tope de FPS, calidad de sombras ni distancia de dibujado.
+
+Las cifras de llamadas y búferes describen rutas de código comprobadas
+en pruebas aisladas. La ganancia de FPS depende de la escena y del equipo.
+
+Para cambiar solo JCBP, cierra el juego y abre Activar.cmd o Desactivar.cmd.
+Estado.cmd muestra los ajustes activos.

@@ -1,0 +1,4 @@
+# Keep the exact bytes checked by the installer, including on Windows.
+* -text
+*.dll binary
+*.md text eol=lf

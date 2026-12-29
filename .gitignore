@@ -1,0 +1,21 @@
+# Archivos locales de The Forest
+/TheForest_Data/
+/TheForest*.exe
+/Backpack/
+/Optimizacion/
+*.dll
+!/JCMods/Codigo/Mono.Cecil.dll
+*.exe
+*.bak
+*.original
+*.audit
+*.zip
+*.log
+*.ini
+*.sha256
+/JCMods/Respaldo/
+/JCMods/Guardados/
+/JCMods/build-*/
+.vs/
+bin/
+obj/

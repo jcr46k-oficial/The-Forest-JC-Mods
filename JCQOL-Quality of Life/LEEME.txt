@@ -1,0 +1,9 @@
+JCQOL-Quality of Life
+
+Este módulo modifica únicamente la espera antes de mostrar una ficha
+del inventario. Activar.cmd la reduce de 200 a 80 milisegundos.
+Desactivar.cmd devuelve los 200 ms originales. Usa los botones con
+The Forest cerrado.
+
+Se mantienen los textos y las cantidades de The Forest sin contadores
+añadidos. JCMIC controla por separado la capacidad de la mochila.

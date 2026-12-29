@@ -1,0 +1,68 @@
+﻿JC MODS 2.2  /  THE FOREST  /  WINDOWS x64
+
+Esta versión conserva la interfaz y el mapa originales de The Forest.
+Se retiraron las ventanas y avisos de JC Mods, la barra de estadísticas,
+el mapa de marcadores, el buscador y las fracciones de capacidad.
+No se asignan teclas a esas funciones. El inventario ampliado sigue activo.
+
+JCBP 2.2 reduce trabajo repetido en la hierba, la animación y la IA.
+Conserva los ajustes gráficos, la densidad y la distancia de dibujo.
+
+USO Y RESTAURACIÓN
+
+En una instalación ya configurada, abre TheForest.exe de forma habitual.
+Para instalar desde el ZIP, cierra el juego y coloca las carpetas junto
+a TheForest.exe. Conserva las carpetas Respaldo y Guardados si ya existen.
+Ejecuta JCMods\Instalar-todos.cmd. Para comprobar los ajustes usa Estado.cmd.
+El instalador verifica las versiones y compila los módulos localmente.
+
+JCBS-Borderless Fullscreen es independiente. Actívalo desde su carpeta
+con Activar.cmd y mantén Pantalla completa en el juego. El estado de JCBS
+se consulta con su propio Estado.cmd. Al desinstalar todos los mods, usa
+también su archivo Desactivar.cmd para recuperar el modo de vídeo anterior.
+
+JCMods\Restaurar-original.cmd retira los módulos de la biblioteca del
+juego. Volver-a-version-anterior.cmd recupera la versión que había antes
+de instalar la suite 2 por primera vez. Podría incluir antiguos contadores.
+El modo de pantalla de JCBS se conserva en ambos casos.
+
+AJUSTES SIN MENÚ DENTRO DEL JUEGO
+
+Cierra el juego antes de editar JCMods\Opciones.ini. La próxima sesión
+usará los valores guardados. La instalación mantiene los ajustes existentes.
+
+JCMIC    1, 2, 3 o 5. También puedes usar 2x.cmd, 3x.cmd o 5x.cmd.
+         En 5x caben 50 palos sin bolsa. Los avisos nativos siguen mostrando
+         los datos habituales del juego sin añadir un denominador.
+         Antes de reducir el límite, aparta las unidades sobrantes y guarda
+         en otra ranura. El juego puede recortar el exceso al cargar.
+
+JCQOL    1 acorta la espera de las fichas a 80 ms. 0 restaura los 200 ms.
+JCBH     1 permite mantener Construir y ajustar la posición del plano
+         con Alt izquierdo y flechas. Alt + Inicio reinicia el ajuste.
+         [ y ] o 4 y 6 del teclado numérico giran un grado. Mayús izquierda
+         ralentiza el giro normal. 0 desactiva la asistencia.
+JCSM     1 permite mantener Ctrl y recoger o depositar en soportes
+         compatibles para transferir varias unidades. 0 desactiva la ayuda.
+JCL      0 original, 1 suave, 2 clara. Los modos 1 y 2 reducen el consumo
+         de batería en un jugador y mejoran la iluminación en las cuevas.
+JCRR     0 respeta el juego. 1 activa el rebrote normal. 2 y 3 aumentan
+         la regeneración de árboles elegibles, savia y agua de lluvia.
+JCAS     0 apaga el temporizador. 10, 15 y 30 son los minutos entre copias.
+         F9 solicita una copia local cuando el personaje está libre en
+         una partida individual. El guardado no crea avisos en pantalla.
+         Comprueba los archivos en JCMods\Guardados. Conserva tus guardados
+         manuales. Recuperar-copia.cmd usa una ranura vacía y se ejecuta
+         con el juego cerrado.
+JCBP     1 reutiliza lecturas de tiempo por actualización. 0 desactiva
+         esa caché. Para retirar todo el módulo gráfico usa Desactivar.cmd
+         en JCBP-Better Performance. No se impone calidad ni resolución.
+
+VERIFICACIÓN
+
+Pruebas\InterfazOriginal.cs compara las instrucciones de la interfaz,
+las etiquetas nativas y el mapa del juego con la biblioteca original.
+Pruebas\Inventario.cs comprueba los límites con datos simulados.
+Pruebas\Suite.cs verifica los métodos y las rutas de gráficos mediante
+un motor simulado. No se incluyen archivos del juego ni partidas.
+Mono.Cecil se distribuye con su licencia.

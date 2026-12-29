@@ -1,0 +1,30 @@
+JCMIC-More item Cap.
+
+Activa el multiplicador con 2x.cmd, 3x.cmd o 5x.cmd, con el juego cerrado.
+Activar.cmd usa 5x si JCMIC estaba apagado. Estado.cmd comprueba el ajuste.
+Se mantienen las 44 pilas de Backpack y se añaden cuatro tipos de objetos.
+
+                                 Base      2x      3x      5x
+Dinamita                            5      10      15      25
+Bombas temporizadas                 5      10      15      25
+Cócteles molotov                    9      18      27      45
+Lanzas básicas sin bolsa            1       1       1       1
+Lanzas básicas con tope de 5        5      10      15      25
+Palos sin bolsa                    10      20      30      50
+Piedras sin bolsa                   5      10      15      25
+Cuerdas                             4       8      12      20
+Huesos                             15      30      45      75
+Arándanos                          30      60      90     150
+
+El multiplicador se aplica al límite normal más el extra de la bolsa.
+La lanza básica solo se amplía si su bolsa eleva el límite por encima de 1.
+Los objetos equipados cuentan cuando así lo determina el juego. No se crean
+objetos ni se cambia la capacidad de estantes o contenedores. Los objetos
+únicos, las flechas con variantes, los alimentos con deterioro individual
+y las pilas ilimitadas se mantienen. La lona conserva sus modelos, por lo
+que la cantidad que llevas puede superar el número de objetos dibujados.
+
+Desactivar.cmd devuelve los límites del juego. Antes de desactivar,
+reducir el multiplicador o regresar a Backpack, usa o almacena fuera del
+inventario el excedente y guarda en otra ranura. De lo contrario, puedes
+perder esas unidades al cargar.
