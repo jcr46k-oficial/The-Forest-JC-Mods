@@ -1,49 +1,88 @@
-# JC Mods 2.5 y JCBV 1.5 para The Forest
+![JC Mods para The Forest · Windows x64](docs/bosque.svg)
 
-Mods para **Windows x64**. El paquete reúne JCBP 2.5, JCBV 1.5 con FSR 1, el gestor F6 y el diagnóstico F8, el inventario ampliado, las mejoras de comodidad y el modo sin bordes. El HUD y el mapa originales se conservan. Los cambios de imagen y la ventana sin bordes se activan por separado.
+<div align="center">
 
-[Descargar el paquete de la rama principal](https://github.com/jcr46k-oficial/The-Forest-JC-Mods/archive/refs/heads/main.zip) · [Guía de la suite](JCMods/LEEME.txt) · [Qué cambia en rendimiento](JCBP-Better%20Performance/Informe-2.5.md)
+**JC Mods 2.5 &nbsp; · &nbsp; Better Visuals 1.5 &nbsp; · &nbsp; The Forest para Windows x64**
 
-## Novedades de JCBV 1.5
+Ajusta la luz del bosque, mejora el rendimiento y amplía tu mochila sin reemplazar el mapa ni el HUD del juego.
 
-La cámara puede reutilizar un cuadro de sombras y reflejos cuando apenas se mueve. El motor ajusta el detalle de vegetación y muros lejanos, omite la hierba GPU en cuevas cerradas y puede precargar archivos del mundo. El escalado dinámico intenta recuperar nitidez si reducir la resolución interna apenas mejora el tiempo de cuadro.
+[![Descargar JC Mods en ZIP](docs/descargar.svg)](https://github.com/jcr46k-oficial/The-Forest-JC-Mods/archive/refs/heads/main.zip)
 
-| Tecla | Función |
-|---|---|
-| F6 | Abre el gestor de mods en una ventana de Windows. También se puede abrir JCMods/PanelJC.exe con el juego cerrado. |
-| F8 | Muestra FPS, 1 % bajo, P95, resolución y contadores. Mayús + F8 cambia la vista. |
-| F9 | Alterna entre resolución nativa y FSR 1 durante la partida. |
-| F10 | Inicia la interpolación experimental en ventana sin bordes. Es opcional. |
+[Instalación](#instalación) &nbsp; · &nbsp; [Gestor](#gestor) &nbsp; · &nbsp; [Mods](#mods) &nbsp; · &nbsp; [Rendimiento](#rendimiento) &nbsp; · &nbsp; [Reversión](#reversión)
 
-## Instalación y actualización
+</div>
 
-1. Cierra el juego. Si ya tienes una versión previa de JCBV instalada, ejecuta **Desinstalar.cmd de esa versión antes de sobrescribir su carpeta**. Así se recupera el gestor anterior y se conserva el resto de la suite.
-2. Copia las seis carpetas del paquete junto a **TheForest.exe**. El ZIP de GitHub contiene una carpeta exterior. En una actualización, conserva JCMods/Respaldo, JCMods/Guardados, JCBV-Better Visuals/Respaldo y tus archivos INI personalizados.
-3. En una instalación nueva, ejecuta **JCMods/Instalar-todos.cmd**. Para actualizar una suite que ya usas sin cambiar tus opciones de inventario y comodidad, ejecuta **JCBP-Better Performance/Activar.cmd**.
-4. Para activar la iluminación y el panel F8, ejecuta **JCBV-Better Visuals/Instalar.cmd**. El perfil inicial es Natural Lite. El modo sin bordes se activa con **JCBS-Borderless Fullscreen/Activar.cmd** y la casilla de pantalla completa del juego.
-5. Si conservas un JCBV.ini anterior, revisa las [opciones de mundo y escalado](JCBV-Better%20Visuals/LEEME.md). Para habilitar las novedades añade las claves que falten del archivo nuevo, en especial Mundo=1, Motor=2 y Memoria=1. Escalado=4 habilita el modo dinámico.
-6. Ejecuta **JCMods/Estado.cmd** para comprobar los módulos. Si un instalador rechaza la versión, conserva los respaldos. Se requiere la compilación compatible de The Forest x64 y .NET Framework de 64 bits.
+## Instalación
 
-## Módulos
+Necesitas **The Forest para Windows de 64 bits**, compilación de Steam `20229486`, y .NET Framework de 64 bits. Cierra el juego y el gestor antes de instalar.
 
-| Módulo | Función |
-| --- | --- |
-| [JCBP · Better Performance](JCBP-Better%20Performance/Informe-2.5.md) | Reutiliza arreglos de proyección por componente y reduce consultas repetidas en sombras, vegetación y posprocesamiento. Respeta los ajustes gráficos. |
-| [JCBV · Better Visuals](JCBV-Better%20Visuals/LEEME.md) | Coordina cielo, iluminación, niebla y color. F8 abre o cierra el diagnóstico. Mayús + F8 alterna entre vista compacta y completa. |
-| [JCMIC · More Item Cap](JCMIC-More%20item%20Cap/LEEME.txt) | Amplía 49 límites. Con 5× permite llevar 50 palos sin bolsa y 25 unidades de dinamita. |
-| [JCQOL · Quality of Life](JCQOL-Quality%20of%20Life/LEEME.txt) | Reduce de 200 a 80 ms la espera para ver las fichas del inventario. |
-| [JCBS · Borderless Fullscreen](JCBS-Borderless%20Fullscreen/LEEME.txt) | Ventana sin bordes con activación y reversión independientes. |
+> [!IMPORTANT]
+> **Si ya usas Better Visuals**, ejecuta el `Desinstalar.cmd` de tu versión actual **antes** de sustituir su carpeta. Conserva tus archivos INI y las carpetas `Respaldo` y `Guardados`. Si el instalador rechaza la versión, comprueba la compilación del juego.
 
-La suite incluye construcción (JCBH), transferencias (JCSM), luz y batería de la linterna (JCL), recursos (JCRR), reaparición de suministros de cueva en un jugador (JCCR) y copias de partidas (JCAS). Consulta las opciones en la [guía](JCMods/LEEME.txt).
+1. [Descarga el ZIP](https://github.com/jcr46k-oficial/The-Forest-JC-Mods/archive/refs/heads/main.zip) y extráelo. Abre la carpeta exterior y copia las seis carpetas que empiezan por **JC** junto a `TheForest.exe`.
+2. Para una instalación nueva ejecuta **`JCMods/Instalar-todos.cmd`**. Si estás actualizando, usa `JCBP-Better Performance/Activar.cmd` para mantener tus opciones de mochila y comodidad.
+3. Ejecuta **`JCBV-Better Visuals/Instalar.cmd`** para habilitar los ajustes de iluminación, el gestor en partida y el diagnóstico.
+4. Comprueba los módulos con `JCMods/Estado.cmd`. Si quieres pantalla completa sin bordes, ejecuta `JCBS-Borderless Fullscreen/Activar.cmd` y deja marcada **Pantalla completa** en el juego.
+
+<details>
+<summary>¿Conservaste un JCBV.ini antiguo?</summary>
+
+Compara el archivo con [la configuración incluida](JCBV-Better%20Visuals/JCBV.ini). Con el juego cerrado, añade las claves que falten. Usa `Mundo=1`, `Motor=2` y `Memoria=1` para probar las optimizaciones del mundo. Elige `Escalado=0` para resolución nativa o `Escalado=4` para FSR dinámico.
+
+</details>
+
+## Gestor
+
+Pulsa <kbd>F6</kbd> en una partida o abre `JCMods/PanelJC.exe` con el juego cerrado. El gestor recuerda tus opciones y permite aplicar los cambios al salir.
+
+<p align="center">
+  <img src="docs/panel-0.png" width="32%" alt="Activación de mods y capacidad de la mochila">
+  <img src="docs/panel-4.png" width="32%" alt="Pestaña Luz con los controles de sol, exposición y bruma">
+  <img src="docs/panel-5.png" width="32%" alt="Pestaña Sombras con alcance y luz ambiental">
+</p>
+
+**Prueba el perfil Bosque.** En **Luz** o **Sombras**, pulsa **Perfil Bosque** y aplica los cambios. Tendrás luz solar cálida, sombras menos densas y niebla visible. Si el horizonte se ve demasiado blanco, baja **Brillo de la bruma**. Para aclarar los árboles, sube **Luz ambiental**.
+
+| Atajo | Función |
+| :-- | :-- |
+| <kbd>F6</kbd> | Abre el gestor de mods. |
+| <kbd>F8</kbd> | Muestra FPS, tiempos de cuadro y resolución interna. <kbd>Mayús</kbd> + <kbd>F8</kbd> cambia la vista. |
+| <kbd>F9</kbd> | Alterna entre resolución nativa y FSR 1 durante la sesión. En partidas individuales también puede solicitar una copia local de JCAS. |
+| <kbd>F10</kbd> | Inicia o detiene la interpolación experimental a pantalla completa sin bordes. Puede añadir retardo y estelas. |
+
+## Mods
+
+| Módulo | Qué puedes hacer |
+| :-- | :-- |
+| [**JCBP** · Better Performance](JCBP-Better%20Performance/Informe-2.5.md) | Reducir el trabajo de cámara, vegetación, sombras y posprocesamiento. |
+| [**JCBV** · Better Visuals](JCBV-Better%20Visuals/LEEME.md) | Ajustar el cielo, la niebla, la iluminación, las sombras y el escalado. |
+| [**JCMIC** · More Item Cap](JCMIC-More%20item%20Cap/LEEME.txt) | Ampliar 49 límites. Con 5× puedes llevar 50 palos sin bolsa y 25 unidades de dinamita. |
+| [**JCQOL** · Quality of Life](JCQOL-Quality%20of%20Life/LEEME.txt) | Ver las fichas del inventario en 80 ms en lugar de 200 ms. |
+| [**JCBS** · Borderless Fullscreen](JCBS-Borderless%20Fullscreen/LEEME.txt) | Jugar en ventana sin bordes y cambiar de aplicación con más facilidad. |
+
+La [guía de la suite](JCMods/LEEME.txt) explica cómo ajustar la construcción, las transferencias rápidas, la linterna, la regeneración de recursos, los suministros de cuevas en solitario y las copias de partidas.
+
+## Rendimiento
+
+Para gráficos integrados, empieza con **Mods → Carga gráfica → FPS** e **Imagen → Escalado FSR 1 → Dinámico**. Si la imagen pierde demasiada nitidez, prueba **Calidad** o **Nativa**.
+
+La última revisión corrige las pruebas de escalado interrumpidas por el inventario o la pérdida de foco. También reutiliza la textura de salida al cambiar la resolución interna y actualiza las sombras y los reflejos cuando cambia la proyección de cámara.
+
+En una simulación de 300 cuadros, 3.300 consultas de vegetación necesitaron 300 accesos al gestor de detalle. Para medir el efecto en tu equipo, compara el mismo recorrido con F10 apagado y revisa el **1 % bajo** y el **P95** en F8.
+
+[Cómo comparar en partida](JCBP-Better%20Performance/Banco-de-pruebas.md) · [Pruebas de JCBV](JCBV-Better%20Visuals/PRUEBAS.md) · [Historial de cambios](JCBV-Better%20Visuals/CAMBIOS.md)
 
 ## Reversión
 
-Para retirar solo la parte visual, usa **JCBV-Better Visuals/Desinstalar.cmd**. Para retirar solo las optimizaciones, usa **JCBP-Better Performance/Desactivar.cmd**. Si vas a reducir la capacidad o retirar la suite completa, aparta primero los objetos sobrantes y guarda en otra ranura. Con el juego cerrado, **JCMods/Restaurar-original.cmd** devuelve la biblioteca original. El modo sin bordes se retira por separado desde su carpeta.
+Antes de reducir la mochila, guarda los objetos sobrantes en soportes y salva la partida en otra ranura. Cierra el juego.
 
-## Pruebas y distribución
+- **Iluminación y panel en partida** · `JCBV-Better Visuals/Desinstalar.cmd`
+- **Rendimiento** · `JCBP-Better Performance/Desactivar.cmd`
+- **Ventana sin bordes** · `JCBS-Borderless Fullscreen/Desactivar.cmd`
+- **Suite completa** · Retira primero JCBV y JCBS si están activos y ejecuta `JCMods/Restaurar-original.cmd`.
 
-[Pruebas de rendimiento](JCBP-Better%20Performance/Resultados25.txt) · [Comparación en partida](JCBP-Better%20Performance/Banco-de-pruebas.md) · [Pruebas de JCBV](JCBV-Better%20Visuals/PRUEBAS.md)
+---
 
-Las pruebas de código se realizaron en .NET x64 con llamadas del motor simuladas. En 1.200 preparaciones de cámara se obtuvieron las mismas 3.600 matrices usando 6 arreglos de esquinas en lugar de 2.400. El resultado mide asignaciones en esa prueba. Faltan mediciones de FPS y tiempos reales de GPU en partida.
+Proyecto independiente de la comunidad. El paquete incluye código fuente y herramientas de instalación con comprobaciones SHA-256. Requiere tu propia copia del juego.
 
-La suite compila localmente. JCBV incluye sus fuentes, biblioteca y enlazador. Los instaladores verifican los archivos por SHA-256. El paquete incorpora [Mono.Cecil con su licencia](JCMods/Codigo/Mono.Cecil.LICENSE.txt). No se distribuyen archivos originales del juego, copias de partidas ni opciones personales.
+[Mono.Cecil](JCMods/Codigo/Mono.Cecil.LICENSE.txt) · [AMD FidelityFX FSR 1](JCBV-Better%20Visuals/Codigo/RenderDX/ffx_fsr1.h) · [Volver arriba](#instalación)

@@ -4,7 +4,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
-$bvRulesSha='1B0CB49AE1C418522864A411ACE5C70C6EA6CBE48F6FCD6C613E57182F521B2D'
+$bvRulesSha='006A3C3BD59C42A02A542AABEE1AC2628A48251CD2CB17D85A0C0CE54FC5BA1A'
 $rules=Join-Path $PSScriptRoot 'Reglas.ps1'
 if((Get-FileHash -LiteralPath $rules -Algorithm SHA256).Hash -ne $bvRulesSha){throw 'Reglas de JCBV modificadas.'}
 . $rules

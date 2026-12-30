@@ -9,7 +9,7 @@ namespace JCBV {
     internal float fill, direct, contrast, saturation, mist, transmission, reflect, moon, bias;
     internal string profile, home;
     internal bool experimental, log, clear, reuseLut, farReuse, noMotion, noBloom;
-    internal float soft,strength,fillShadow;
+    internal float soft,strength,fillShadow,shadowPower=1,shadowLimit,warmth,fogLight=1;
     internal bool taa,ao,fg;
     internal int scale,motor,ram,world;
     internal bool grass,detail,sunCache,waterCache,actors,lights;
@@ -73,6 +73,10 @@ namespace JCBV {
                 p.ram=(int)Read(d,"Memoria",0,0,1);
                 }
             p.scale=(int)Read(d,"Escalado",0,0,4);
+            p.shadowPower=Read(d,"FuerzaSombra",1,.60f,1);
+            p.shadowLimit=Read(d,"AlcanceSombra",0,0,110);
+            p.warmth=Read(d,"Calidez",0,0,1);
+            p.fogLight=Read(d,"BrilloBruma",1,.65f,1);
             p.fillShadow=Read(d,"LuzEnSombras",1,0,1)*p.strength;
             p.sky=Read(d,"Cielo",1,0,1);
             p.light=Read(d,"Ambiente",1,0,1);

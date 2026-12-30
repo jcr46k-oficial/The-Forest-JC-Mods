@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="54" viewBox="0 0 288 54" role="img" aria-label="Descargar mods en ZIP">
+<rect x="1" y="1" width="286" height="52" rx="12" fill="#b9df9e" stroke="#749367"/>
+<path d="M32 15v16m-7-7 7 7 7-7M21 32v6h22v-6" fill="none" stroke="#102f2b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="59" y="33" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#102f2b">Descargar mods</text>
+<rect x="221" y="14" width="48" height="26" rx="6" fill="#193a2f"/>
+<text x="245" y="32" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#f3f7dd">ZIP</text></svg>

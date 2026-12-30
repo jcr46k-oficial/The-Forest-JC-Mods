@@ -6,10 +6,13 @@ namespace JCBV {
     internal static int sunSaved, waterSaved, grassSaved, lightsSaved, terrainSaved;
     static bool deepCave,worldView;
     static Vector3 observer;
+    static int lodStamp=int.MinValue;
+    static LOD_Manager lod;
     static readonly History shadows=new History(), water=new History();
     static void ReleaseWorld(){
         worldView=deepCave=false;
         shadows.last=water.last=-1;
+        lod=null;lodStamp=int.MinValue;
         sunSaved=waterSaved=grassSaved=lightsSaved=terrainSaved=0;
     }
     static void Observe(float cave){
@@ -24,13 +27,13 @@ namespace JCBV {
         int camera,texture,width,height,mask,source;
         Vector3 position;
         Quaternion rotation,light;
-        float angle,clip;
+        float angle,clip,near,aspect;
         bool wet;
         internal bool Take(Camera cam,RenderTexture rt,Light sun,bool solar){
             int frame=last;last=-1;
             if(frame<0||frame+1!=Time.frameCount||!Eligible(cam,rt)||cam.GetInstanceID()!=camera||
                 texture!=rt.GetInstanceID()||width!=cam.pixelWidth||height!=cam.pixelHeight||
-                mask!=cam.cullingMask||clip!=cam.farClipPlane||wet!=(rain>.1f))return false;
+                mask!=cam.cullingMask||clip!=cam.farClipPlane||near!=cam.nearClipPlane||aspect!=cam.aspect||wet!=(rain>.1f))return false;
             if(solar&&(!sun||source!=sun.GetInstanceID()||Math.Abs(Quaternion.Dot(sun.transform.rotation,light))<.9999995f))return false;
             Transform tr=cam.transform;
             return Quiet(solar,Time.unscaledDeltaTime,(tr.position-position).sqrMagnitude,
@@ -43,7 +46,7 @@ namespace JCBV {
             Transform tr=cam.transform;
             position=tr.position;rotation=tr.rotation;angle=cam.fieldOfView;
             camera=cam.GetInstanceID();texture=rt.GetInstanceID();
-            width=cam.pixelWidth;height=cam.pixelHeight;mask=cam.cullingMask;clip=cam.farClipPlane;
+            width=cam.pixelWidth;height=cam.pixelHeight;mask=cam.cullingMask;clip=cam.farClipPlane;near=cam.nearClipPlane;aspect=cam.aspect;
             wet=rain>.1f;last=Time.frameCount;
         }
     }
@@ -81,7 +84,10 @@ namespace JCBV {
     }
     public static float Foliage(float range,LOD_Settings group,int index,float[] distances){
         if(p.world==0||p.motor==0||p.mix==0||!p.detail||index<1||index>=group.BaseRanges.Length-1||index>=distances.Length)return range;
-        var lod=LOD_Manager.Instance;
+        if(stamp<0||lodStamp!=stamp||object.ReferenceEquals(lod,null)){
+            lod=LOD_Manager.Instance;lodStamp=stamp;
+        }
+        if(object.ReferenceEquals(lod,null))return range;
         if(object.ReferenceEquals(group,lod.Trees)||object.ReferenceEquals(group,lod.Bush)||
            object.ReferenceEquals(group,lod.Plant)||object.ReferenceEquals(group,lod.SmallBush))
             return Middle(range,distances[index-1],p.motor==3?.32f:p.motor==2?.22f:.12f);

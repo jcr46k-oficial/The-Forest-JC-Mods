@@ -28,6 +28,7 @@ namespace UnityEngine {
     public Vector3 WorldToViewportPoint(Vector3 v){return v;}
     public Transform transform=new Transform();
     public int pixelWidth=1600,pixelHeight=900;
+    public float nearClipPlane=.1f,aspect=1.77778f;
     public bool stereoEnabled=false;
     public float fieldOfView=70;
  }
@@ -72,7 +73,7 @@ namespace TheForest.Utils{public static class LocalPlayer{public static Camera M
  public class Area:UnityEngine.Object{public bool IsLeavingCaves;}}}
 public enum SunshineDebugViews{None,Cascades}
 public class LOD_Settings{public float[] BaseRanges={30,70,120};}
-public class LOD_Manager{public static LOD_Manager Instance=new LOD_Manager();public LOD_Settings Trees=new LOD_Settings(),Bush,Plant,SmallBush;}
+public class LOD_Manager{static LOD_Manager instance=new LOD_Manager();public static int reads;public static LOD_Manager Instance{get{reads++;return instance;}}public LOD_Settings Trees=new LOD_Settings(),Bush,Plant,SmallBush;}
 public static class RendererExtensions{public static bool IsVisibleFrom(Renderer r,Camera c){return true;}}
 public class Sunshine:UnityEngine.Object{
  public bool Ready=true;public int UpdateInterval=0;public TransformObject CustomLightBoundsOrigin;
@@ -108,7 +109,7 @@ namespace JCBV {
             if(!b)FinishWater(c,t);
         }
         Check(sunSaved==300&&waterSaved==300,"Contadores");
-        for(int i=0;i<13;i++){
+        for(int i=0;i<15;i++){
             c=LP.MainCam=new Camera();t=new RenderTexture();s.Lightmap=new RenderTexture();
             Time.frameCount+=2;Time.unscaledDeltaTime=.033f;exterior=true;
             Observe(0);FinishSun(c);FinishWater(c,t);Time.frameCount++;
@@ -126,6 +127,8 @@ namespace JCBV {
                 case 10:Time.frameCount++;break;
                 case 11:LP.MainCam=new Camera();break;
                 case 12:exterior=false;break;
+                case 13:c.nearClipPlane=.4f;break;
+                case 14:c.aspect=1.25f;break;
             }
             Check(!SkipSun(false,c)&&!SkipWater(c,t),"Recalcular "+i);
         }
@@ -144,6 +147,13 @@ namespace JCBV {
         Check(WallRange(20)==20&&WallRange(200)==176,"Muros");
         float[] d={30,70,120};var trees=LOD_Manager.Instance.Trees;
         Check(Foliage(30,trees,0,d)==30&&Foliage(70,trees,1,d)<70&&Foliage(120,trees,2,d)==120&&Foliage(70,new LOD_Settings(),1,d)==70,"Arboles");
+        int startReads=LOD_Manager.reads;
+        for(int frame=1;frame<=300;frame++){
+            stamp=frame;
+            for(int group=0;group<11;group++)Foliage(70,trees,1,d);
+        }
+        Check(LOD_Manager.reads-startReads==300,"Consultas de LOD");
+        Console.WriteLine("LOD OK | 3300 consultas, 300 accesos al gestor");
         Plane[] planes=TerrainPlanes(c,null);c.projectionMatrix.tx=11;
         Check(TerrainPlanes(c,planes)==planes&&planes[0].x==11,"Planos");
         GeometryUtility.fail=true;Check(TerrainPlanes(c,planes)!=planes,"Alternativa publica");

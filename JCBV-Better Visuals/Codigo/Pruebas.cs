@@ -119,7 +119,14 @@ public class Pruebas {
     var inst=Activator.CreateInstance(cls,BindingFlags.Instance|BindingFlags.NonPublic,null,new object[]{4},null);
     var tick=(Func<float,bool>)Delegate.CreateDelegate(typeof(Func<float,bool>),inst,cls.GetMethod("Add",BindingFlags.NonPublic|BindingFlags.Instance));
     var level=cls.GetField("level",BindingFlags.NonPublic|BindingFlags.Instance);
+    var pause=cls.GetMethod("Suspend",BindingFlags.Instance|BindingFlags.NonPublic);
+    for(int i=0;i<180;i++)tick(.028f);
+    Req((int)level.GetValue(inst)==2,"Prueba de escala");
+    pause.Invoke(inst,null);pause.Invoke(inst,null);
+    Req((int)level.GetValue(inst)==1,"Interrupcion y pausa");
     for(int i=0;i<720;i++)tick(.028f);
+    pause.Invoke(inst,null);
+    for(int i=0;i<180;i++)tick(.028f);
     Req((int)level.GetValue(inst)==1,"Escalado sin beneficio");
     cls.GetMethod("Reset",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(inst,null);
     for(int i=0;i<1200;i++)tick(i%87==0?.105f:.016f);

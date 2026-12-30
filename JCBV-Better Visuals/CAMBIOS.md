@@ -1,5 +1,12 @@
 # JCBV-Better Visuals 1.5
 
+## Revisión de luz y estabilidad
+
+- Dos pestañas nuevas en F6 con doce controles y el perfil Bosque.
+- La niebla permanece visible de forma predeterminada y admite ajustar su brillo por separado.
+- El escalado dinámico revierte ensayos interrumpidos y conserva la textura de salida cuando solo cambia el tamaño interno.
+- El gestor de detalle se consulta una vez por cuadro durante la actividad normal. Las cachés de sol y agua comprueban también la relación de aspecto y el plano cercano.
+
 - Mundo, vegetación, sombras, reflejos y luces ajustables con JCBP activo.
 - Escalado dinámico con comprobación de mejora y vuelta al nivel anterior.
 - Diagnóstico F8 ampliado y gestor de escritorio F6.

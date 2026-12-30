@@ -27,6 +27,12 @@ namespace JCBV {
     internal void Reset(){
         samples=slow=fast=tests=0;sum=worst=baseline=trial=hold=0;wait=2;
     }
+    // An interrupted trial cannot count as a successful reduction.
+    internal void Suspend(){
+        float remaining=hold;
+        if(baseline>0&&level>1)level--;
+        Reset();hold=remaining;
+    }
     internal bool Add(float dt){
         if(!(dt>0&&dt<.12f))return false;
         if(hold>0)hold-=dt;

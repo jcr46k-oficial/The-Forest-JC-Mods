@@ -94,10 +94,11 @@ namespace JCBV{
     }
     static void Fail(Exception e){failed=true;Stop();Debug.LogWarning("JC FSR suspendido "+e.Message);}
     void Detach(){if(source&&input&&source.targetTexture==input)source.targetTexture=null;}
-    void Release(){
+    void Release(bool keepOutput=false){
         Detach();
         if(key!=0&&retire!=null){retire(0);key=0;}
-        if(input)Destroy(input);if(output)Destroy(output);input=output=null;
+        if(input)Destroy(input);input=null;
+        if(!keepOutput){if(output)Destroy(output);output=null;}
     }
     void Shutdown(){
         Camera.onPostRender-=AfterCamera;
@@ -118,21 +119,31 @@ namespace JCBV{
     void LateUpdate(){
         try{
             if(!source||source!=LP.MainCam||LP.IsInEndgame){Stop();return;}
-            if(issued>=0&&finished!=issued){Detach();throw new InvalidOperationException("Orden de camaras");}
-            Detach();issued=-1;
+            bool missed=issued>=0&&finished!=issued;
+            if(missed)Detach();
+            issued=-1;
             int w=Screen.width,h=Screen.height;
             if(!source.isActiveAndEnabled||source.targetTexture||source.stereoEnabled||source.targetDisplay!=0||
                !Application.isFocused||LP.IsInPauseMenu||(int)LP.CurrentView!=2||w<960||h<540||
-               source.pixelWidth!=w||source.pixelHeight!=h){if(present.enabled)present.enabled=false;control.Reset();return;}
+               source.pixelWidth!=w||source.pixelHeight!=h){
+                if(present.enabled)present.enabled=false;
+                control.Suspend();return;
+            }
+            if(missed){
+                if(++misses>=3)throw new InvalidOperationException("Orden de camaras");
+                if(present.enabled)present.enabled=false;
+                control.Suspend();return;
+            }
+            bool rebuild=!output||output.width!=w||output.height!=h||!output.IsCreated();
             if(mode==4){
-                if(output&&(output.width!=w||output.height!=h))control.Reset();
+                if(rebuild)control.Suspend();
                 else control.Add(Time.unscaledDeltaTime);
             }
             int pct=Adaptive.Percent(control.level);
             int iw=(w*pct+50)/100,ih=(h*pct+50)/100;
-            if(!input||!output||input.width!=iw||input.height!=ih||output.width!=w||output.height!=h||
-               !input.IsCreated()||!output.IsCreated()){
-                Release();input=Make(iw,ih,24);output=Make(w,h,0);
+            if(rebuild||!input||input.width!=iw||input.height!=ih||!input.IsCreated()){
+                Release(!rebuild);input=Make(iw,ih,24);
+                if(rebuild)output=Make(w,h,0);
                 key=++serial;
                 if(prepare(input.GetNativeTexturePtr(),output.GetNativeTexturePtr(),key)==0)
                     throw new InvalidOperationException("Formato DX11");
@@ -143,13 +154,18 @@ namespace JCBV{
             if(!present.enabled)present.enabled=true;
         }catch(Exception e){Fail(e);}
     }
-    int rendered=-1;
-    void AfterCamera(Camera cam){if(cam==source&&issued==Time.frameCount)rendered=issued;}
+    int rendered=-1,misses;
+    void AfterCamera(Camera cam){if(object.ReferenceEquals(cam,source)&&issued==Time.frameCount)rendered=issued;}
     void OnPostRender(){
         if(issued<0||finished==issued||!object.ReferenceEquals(this,live))return;
         try{
-            if(rendered!=issued||!source||source.targetTexture!=input)throw new InvalidOperationException("Camara externa");
-            Detach();finished=issued;
+            if(rendered!=issued||!source||source.targetTexture!=input){
+                if(!Application.isFocused||!source||!source.isActiveAndEnabled||LP.IsInPauseMenu){
+                    Detach();issued=-1;present.enabled=false;control.Suspend();return;
+                }
+                throw new InvalidOperationException("Camara externa");
+            }
+            Detach();finished=issued;misses=0;
             GL.IssuePluginEvent(draw,key);
             bool gamma=GL.sRGBWrite;
             try{

@@ -1,7 +1,7 @@
 param([ValidateSet('Rendimiento','LuzSuave')][string]$Modo='Rendimiento')
 $ErrorActionPreference='Stop'
 $rules=Join-Path $PSScriptRoot 'Reglas.ps1'
-if((Get-FileHash -LiteralPath $rules).Hash -ne '1B0CB49AE1C418522864A411ACE5C70C6EA6CBE48F6FCD6C613E57182F521B2D'){throw 'Reglas de JCBV modificadas.'}
+if((Get-FileHash -LiteralPath $rules).Hash -ne '006A3C3BD59C42A02A542AABEE1AC2628A48251CD2CB17D85A0C0CE54FC5BA1A'){throw 'Reglas de JCBV modificadas.'}
 . $rules
 Confirm-BVClosed
 Confirm-BVFolder $bvRoot

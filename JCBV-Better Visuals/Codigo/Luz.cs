@@ -19,12 +19,14 @@ namespace JCBV {
     }
     public static float ShadowRange(float v){
         if(p.motor==0)return v;
-        return Math.Min(v,p.motor==1?110f:p.motor==2?76f:52f);
+        float limit=p.motor==1?110f:p.motor==2?76f:52f;
+        if(p.shadowLimit>=24f)limit=Math.Min(limit,p.shadowLimit);
+        return Math.Min(v,limit);
     }
     // Keep native height fading. Gently soften hard edges, especially under clouds.
     public static float SunShadow(float v){
         if(p.motor==0||day<=0||v<=0)return v;
-        return v*(1-day*p.fillShadow*p.sun*(.085f+.065f*cover+.025f*rain));
+        return v*(1-day*(1-p.shadowPower))*(1-day*p.fillShadow*p.sun*(.085f+.065f*cover+.025f*rain));
     }
     public static int ShadowMaps(int n){
         if(p.ram!=0&&!startedRam)StartRam(true);
@@ -78,16 +80,16 @@ namespace JCBV {
     static void ResetLight(){worldView=deepCave=false;shadows.last=water.last=-1;stamp=farFrame=-1;exterior=false;gentle=clean=rain=amount=day=night=deltaEV=0;}
     public static void Clear(){ReleaseWorld();Proyeccion.Stop();DebugPanel.Close();ResetLight();farHits=kept=0;}
     public static void Frame(float height,float cave) {
-        DebugPanel.Poll();
-        if(p.ram!=0 && LocalPlayer.MainCam && LocalPlayer.Transform){
-            stopRead=true;
-            if(!startedRam)StartRam(false);
-            else if(Time.frameCount>=nextRamCheck)CheckBuffer();
-        }
-        if(p.mix==0&&!p.log)return;
         int f=Time.frameCount;
         if(stamp==f)return;
+        DebugPanel.Poll();
         if(!LocalPlayer.MainCam||!LocalPlayer.Transform||LocalPlayer.IsInEndgame){ResetLight();return;}
+        if(p.ram!=0){
+            if(!stopRead)stopRead=true;
+            if(!startedRam)StartRam(false);
+            else if(f>=nextRamCheck)CheckBuffer();
+        }
+        if(p.mix==0&&!p.log)return;
         var w=TheForest.Utils.Scene.WeatherSystem;
         float cloud=0; bool wet=false;
         if(w){cloud=w.CloudCovergage;wet=w.Raining;}
@@ -107,6 +109,7 @@ namespace JCBV {
         if(w==0)return c;
         // Near-neutral at noon, less blue light near the horizon. Keep the native dusk curve.
         c=Grey(c,w*(.055f*high+.25f*cover));
+        c=Tint(c,w*p.warmth*open,1.062f,1.006f,.902f);
         return Tint(c,w,1+.031f*low+.010f*high,1-.008f*low,1-.096f*low-.024f*high*open);
     }
     public static float Direct(float v) {
@@ -139,6 +142,8 @@ namespace JCBV {
         c=Grey(c,w*(.12f+.24f*cover+.10f*rain));
         c=Tint(c,w,1+.056f*low,1+.004f*high,1+.041f*high*open-.054f*low);
         // Reduce direct fog colour without changing survival visibility or alpha.
+        float brightness=1-w*(1-p.fogLight)*(1-.65f*rain);
+        c=Tint(c,1,brightness,brightness,brightness);
         return Tint(c,clean*p.air,.734f,.716f,.712f);
     }
     // Only the positive distance copied to the atmosphere shader is scaled.
@@ -168,7 +173,7 @@ namespace JCBV {
     }
     public static float Mie(float v) {
         float w=day*p.sky;
-        return w==0?v:v*(1+w*(-.105f*open*high+.13f*cover+.085f*rain+.035f*low))*(1-.44f*clean*p.sky);
+        return w==0?v:v*(1+w*(-.105f*open*high+.13f*cover+.085f*rain+.035f*low))*(1-.44f*clean*p.sky)*(1-w*p.fog*(1-p.fogLight)*.65f*open);
     }
     public static Vector3 Sky(Vector3 v) {
         if(day*p.sky>0)v.y*=1-day*p.sky*(.053f*high+.042f*cover);
@@ -296,6 +301,7 @@ namespace JCBV {
                             if(!HasRoom())return;
                             check=total+(2<<20);
                             Thread.Sleep(10);
+                            if(stopRead)return;
                         }
                         int count=input.Read(block,0,Math.Min(block.Length,limit-total));
                         if(count==0)break;

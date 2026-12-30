@@ -25,14 +25,16 @@ class PanelJC:Window{
  throw new Exception("Versión de pantalla desconocida.");}
  string raw,fx;
  Dictionary<string,string> initial=new Dictionary<string,string>(),v=new Dictionary<string,string>();
- string[] pages={"Mods","Mundo","Imagen","Pantalla"};
+ string[] pages={"Mods","Mundo","Imagen","Pantalla","Luz","Sombras"};
  static string[][] items={
  new[]{"JCBP|Rendimiento|JCBP   ·   Optimización del motor","Motor|Carga gráfica|Sombras, hierba, relieve y oleaje|0,1,2,3|Anterior,Equilibrado,FPS,Máximo","Perfil|Mejoras visuales|JCBV   ·   Luz y color|Vanilla,NaturalLite,NaturalEnhanced,Experimental|Original,Natural Lite,Natural +,Experimental","JCQOL|Comodidad|JCQOL   ·   Atajos y ayudas","JCMIC|Capacidad de mochila|JCMIC   ·   Límite por objeto|1,2,3,5|Original,×2,×3,×5","JCBS|Pantalla sin bordes|JCBS   ·   Usa pantalla completa"},
  new[]{"JCCR|Suministros en cuevas|Reaparición de objetos","JCL|Linterna|Autonomía ampliada|0,1,2|Original,Suave,Clara","JCRR|Regeneración|Árboles, savia y agua|0,1,2,3|Original,Normal,Alta,Máxima","JCBH|Construcción|Ajuste de planos con Alt y flechas","JCSM|Transferencia rápida|Mantén Ctrl para mover varios objetos","JCAS|Copias automáticas|En partida individual|0,10,15,30|No,10 min,15 min,30 min"},
  new[]{"Escalado|Escalado FSR 1|Resolución interna del mundo|0,1,2,3,4|Nativa,Calidad,Equilibrado,Rápido,Dinámico","TaaNitido|TAA nítido|Requiere TAA en el juego","OclusionLigera|Oclusión ligera|Sombras de contacto de Amplify","AireLimpio|Aire limpio|Reduce la bruma diurna","LuzSuave|Luz suave|Menos brillo al mirar al sol","LuzEnSombras|Luz en las sombras|Aclara los árboles de día"},
- new[]{"TeclaDebug|Diagnóstico|FPS y tiempos por cuadro|0,F5,F7,F8|No,F5,F7,F8","PermitirF10|Interpolación experimental|Habilita F10 en modo sin bordes","QuitarBloom|Eliminar resplandor|Desactiva el efecto bloom","QuitarDesenfoque|Eliminar desenfoque|Mantiene el detalle en movimiento","AlternarSombraLejana|Sombras lejanas|Reutiliza un cuadro con vista estable","ReutilizarLUT|Reutilizar tabla de color|Evita recalcular el color sin cambios"}};
- static string Read(string s,string k){var m=Regex.Matches(s,@"(?im)^[ \t]*"+k+@"[ \t]*=[ \t]*([^\r\n]*)");if(m.Count==0)throw new Exception("Falta "+k);return m[m.Count-1].Groups[1].Value.Trim();}
- static string Change(string s,string k,string val){return Regex.Replace(s,@"(?im)^[ \t]*"+k+@"[ \t]*=[^\r\n]*",k+"="+val);}
+ new[]{"TeclaDebug|Diagnóstico|FPS y tiempos por cuadro|0,F5,F7,F8|No,F5,F7,F8","PermitirF10|Interpolación experimental|Habilita F10 en modo sin bordes","QuitarBloom|Eliminar resplandor|Desactiva el efecto bloom","QuitarDesenfoque|Eliminar desenfoque|Mantiene el detalle en movimiento","AlternarSombraLejana|Sombras lejanas|Reutiliza un cuadro con vista estable","ReutilizarLUT|Reutilizar tabla de color|Evita recalcular el color sin cambios"},
+ new[]{"IntensidadSolar|Luz directa|Intensidad del sol en exteriores|0.90,0.94,0.97,1,1.03,1.06|90 %,94 %,97 %,100 %,103 %,106 %","Calidez|Calidez solar|Tono dorado en días despejados|0,0.35,0.65,1|Neutra,Suave,Cálida,Dorada","AjusteEV|Exposición|Compensación diurna en EV|-0.18,-0.12,-0.08,-0.04,0,0.04,0.08,0.12|-0.18,-0.12,-0.08,-0.04,0,+0.04,+0.08,+0.12","BrilloBruma|Brillo de la bruma|Luz en la niebla y halo solar|0.65,0.75,0.85,0.95,1|65 %,75 %,85 %,95 %,100 %","Saturacion|Saturación|Intensidad del color del entorno|0.91,0.96,1,1.04,1.07|91 %,96 %,100 %,104 %,107 %","Contraste|Contraste|Separación entre luces y sombras|0.96,0.98,1,1.02,1.04|96 %,98 %,100 %,102 %,104 %"},
+ new[]{"FuerzaSombra|Intensidad de sombras|Sombras solares durante el día|0.60,0.75,0.82,0.88,0.94,1|60 %,75 %,82 %,88 %,94 %,100 %","AlcanceSombra|Alcance de sombras|Tope adicional al del perfil Motor|0,24,36,48,64,76,96,110|Automático,24 m,36 m,48 m,64 m,76 m,96 m,110 m","IntensidadAmbiente|Luz ambiental|Iluminación indirecta del bosque|0.90,0.95,1,1.03,1.06,1.08|90 %,95 %,100 %,103 %,106 %,108 %","Transmision|Luz en las hojas|Luz que atraviesa la vegetación|0.85,0.95,1,1.04,1.08,1.15|85 %,95 %,100 %,104 %,108 %,115 %","IntensidadNiebla|Dispersión de la niebla|Visible con Aire limpio desactivado|0.94,0.97,1,1.05,1.10|94 %,97 %,100 %,105 %,110 %","IntensidadNocturna|Luz nocturna|Aporte de la luna|0.90,0.95,1|90 %,95 %,100 %"}};
+ static string Read(string s,string k){var m=Regex.Matches(s,@"(?im)^[ \t]*"+k+@"[ \t]*=[ \t]*([^\r\n]*)");if(m.Count==0){if(k=="Calidez"||k=="AlcanceSombra")return "0";if(k=="FuerzaSombra"||k=="BrilloBruma")return "1";throw new Exception("Falta "+k);}return m[m.Count-1].Groups[1].Value.Trim();}
+ static string Change(string s,string k,string val){if(!Regex.IsMatch(s,@"(?im)^[ \t]*"+k+@"[ \t]*="))return s.TrimEnd()+Environment.NewLine+k+"="+val+Environment.NewLine;return Regex.Replace(s,@"(?im)^[ \t]*"+k+@"[ \t]*=[^\r\n]*",k+"="+val);}
  void LoadValues(){
  raw=File.ReadAllText(ini);fx=File.ReadAllText(visual);
  for(int i=0;i<items.Length;i++)foreach(string row in items[i]){
@@ -80,6 +82,10 @@ class PanelJC:Window{
  el.MouseEnter+=delegate{el.Opacity=.74;};el.MouseLeave+=delegate{el.Opacity=1;};el.Click+=delegate{click();};return At(el,x,y);}
  void Tree(double x,double y,double h,string color){
  At(new System.Windows.Shapes.Path{Data=Geometry.Parse("M 10,0 L 3,15 6,15 1,25 5,25 0,35 9,35 9,40 11,40 11,35 20,35 15,25 19,25 14,15 17,15 Z"),Fill=B(color),Stretch=Stretch.Fill,Height=h,Width=h*.56},x,y-h);}
+ void Forest(){
+ foreach(string line in "Perfil=NaturalEnhanced IntensidadSolar=0.94 IntensidadAmbiente=1.06 Saturacion=1.04 Contraste=1.02 Transmision=1.08 AjusteEV=-0.04 AireLimpio=0 LuzEnSombras=1 LuzSuave=1 IntensidadNiebla=0.94 QuitarBloom=1 Calidez=0.65 BrilloBruma=0.85 FuerzaSombra=0.88 AlcanceSombra=0".Split(' ')){
+ var a=line.Split('=');v[a[0]]=a[1];}
+ }
  void Paint(string msg=null){
  canvas.Children.Clear();Box(0,0,534,608,ink);Box(0,0,534,104,"#213C32");
  At(new System.Windows.Shapes.Ellipse{Width=57,Height=57,Fill=B(gold)},368,19);
@@ -88,7 +94,7 @@ class PanelJC:Window{
  for(int i=0;i<14;i++)Tree(262+i*19,104,23+(i*17)%45,ink);
  Label("THE FOREST    /    JC",26,19,12,green,true);Label("Mis mods",24,37,32,light,true);
  Btn("×",487,11,34,30,ink,light,delegate{Close();});
- for(int i=0;i<4;i++){int j=i;Btn(pages[i],22+124*i,116,117,34,i==page?green:plate,i==page?ink:light,delegate{page=j;Paint();});}
+ for(int i=0;i<pages.Length;i++){int j=i;Btn(pages[i],22+83*i,116,75,34,i==page?green:plate,i==page?ink:light,delegate{page=j;Paint();});}
  int y=166;
  foreach(string row in items[page]){
  var a=row.Split('|');string k=a[0];bool sw=a.Length==3;
@@ -103,6 +109,9 @@ class PanelJC:Window{
  string status=msg??(open?"Juego abierto. Aplica los cambios al salir.":n==0?"Sin cambios pendientes.":n+" cambio(s) para el próximo inicio.");
  if(msg==null&&page==0&&v["JCBP"]=="0")status="Activa Rendimiento para usar el perfil de carga gráfica.";
  if(msg==null&&page>=2&&v["Perfil"]=="Vanilla")status="Activa Mejoras visuales en Mods para usar estos efectos.";
+ if(msg==null&&page==5&&(v["JCBP"]=="0"||v["Motor"]=="0"))status="Para las sombras activa Rendimiento y un perfil Motor.";
+ if(msg==null&&page==4&&v["AireLimpio"]=="1")status="Desactiva Aire limpio en Imagen para recuperar la bruma.";
+ if(page>=4)Btn("Perfil Bosque",164,548,150,39,plate,green,delegate{Forest();Paint();});
  Label(status,24,516,13,muted);Btn("Deshacer",22,548,132,39,plate,light,delegate{v=new Dictionary<string,string>(initial);Paint();});
  Btn(open?"Aplicar al salir":"Aplicar cambios",324,548,188,39,n>0?green:"#43574B",n>0?ink:muted,delegate{if(n>0)Apply();});
  }

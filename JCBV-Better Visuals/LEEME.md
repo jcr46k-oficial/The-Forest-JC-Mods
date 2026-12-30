@@ -1,5 +1,18 @@
 # JCBV-Better Visuals 1.5
 
+## Perfil Bosque
+
+Abre F6 y entra en **Luz** o **Sombras**. El botón **Perfil Bosque** selecciona Natural + y ajusta la exposición, la luz indirecta, las hojas y la bruma. También desactiva el resplandor y Aire limpio. Revisa los cambios antes de aplicar. **Deshacer** cancela todos los cambios pendientes del panel.
+
+| Ajuste de F6 | Clave en JCBV.ini | Efecto |
+|---|---|---|
+| Calidez solar | Calidez | De 0 a 1. Aumenta el tono dorado en exteriores despejados. |
+| Brillo de la bruma | BrilloBruma | De 0.65 a 1. Atenúa el color de la niebla y el halo solar. Mantén Aire limpio desactivado para conservar la bruma. |
+| Intensidad de sombras | FuerzaSombra | De 0.60 a 1. Reduce el peso de las sombras solares de día. |
+| Alcance de sombras | AlcanceSombra | 0 usa el perfil Motor. De 24 a 110 m añade un límite sin ampliar el alcance del perfil. |
+
+Para controlar las sombras activa JCBP, elige un perfil Motor distinto de Anterior y activa las mejoras visuales. Con el juego abierto, **Aplicar al salir** espera al cierre y los cambios se ven en el siguiente inicio.
+
 The Forest para Windows x64 · Unity 5.6.5p4 · compilación de Steam 20229486
 
 **Natural Lite** es el perfil inicial para gráficos integrados. El sol, el cielo, la luz que rellena las sombras y la niebla comparten altura solar y clima. El mod usa los shaders y la tabla de color del juego. Mantiene la resolución de salida y las texturas. El perfil Motor regula varios alcances y transiciones. Ajusta el TAA existente y la resolución interna. La pantalla de diagnóstico permanece oculta hasta que la abras.
@@ -41,7 +54,7 @@ Los alcances son máximos. Los tres perfiles nuevos evitan el render adicional d
 
 La luz indirecta diurna gana un poco de calidez y el sol produce sombras menos densas según la nubosidad. LuzEnSombras controla esta corrección. El cálculo conserva el fundido original según la altura. Las modificaciones de luz se anulan de noche y dentro de cuevas. La oclusión ambiental y los límites de carga siguen el perfil seleccionado también en interiores.
 
-## Controles de la versión 1.3
+## Controles de imagen
 
 | Tecla | En partida |
 |---|---|

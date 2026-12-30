@@ -1,5 +1,9 @@
 # JCBV 1.5
 
+## Validación de la revisión actual
+
+Instalación limpia de la suite y de JCBV sobre una copia local del juego compatible. Se comprobaron los archivos enlazados y los cuatro perfiles de imagen. Se probaron pausas repetidas durante el ajuste dinámico y cambios de aspecto y plano cercano. Con 11 consultas por cuadro durante 300 cuadros, la simulación registró 300 accesos al gestor de detalle. El panel de Windows cargó sus seis pestañas y los 36 controles. Queda pendiente medir el rendimiento y evaluar la imagen en partida.
+
 Validar.ps1 comprueba el enlace de 106 llamadas en 56 métodos y ejecuta pruebas de los cuatro perfiles en .NET x64. La simulación de 600 cuadros con cámara estable reutilizó 300 actualizaciones de sol y 300 de agua. Se comprueban cambios de cámara, textura, resolución, movimiento, zoom, entradas y salidas de cueva, visibilidad, el panel y la respuesta del escalado a cargas sostenidas y picos aislados.
 
 Se verificó la activación y desactivación de JCBP y la reinstalación de JCBV en una copia. Estas pruebas no miden los FPS reales ni la calidad visual.
