@@ -1,6 +1,6 @@
 Si usas JCBV anterior, ejecuta su Desinstalar.cmd antes de copiar esta actualización.
 Conserva las carpetas Respaldo y Guardados y tus archivos INI personalizados.
-Después de actualizar JC Mods puedes instalar JCBV 1.1.1 y abrir el diagnóstico con F8.
+Después de actualizar JC Mods puedes instalar JCBV 1.5 y abrir el diagnóstico con F8.
 La versión 2.5 reutiliza los arreglos de proyección de la atmósfera y reduce las
 consultas de cámara, iluminación de vegetación y posprocesamiento.
 

@@ -15,7 +15,7 @@ Las cantidades de instrucciones describen sitios estáticos, no llamadas garanti
 
 ## Instalación y comprobación
 
-Consulta la guía de la raíz antes de sustituir una versión anterior. Con el juego cerrado, **Activar.cmd** aplica JCBP y **Desactivar.cmd** retira sus optimizaciones conservando el resto de la suite. El gestor vuelve a enlazar JCBV 1.1.1 cuando está instalado. Los perfiles de color y F8 se gestionan desde JCBV.
+Consulta la guía de la raíz antes de sustituir una versión anterior. Con el juego cerrado, **Activar.cmd** aplica JCBP y **Desactivar.cmd** retira sus optimizaciones conservando el resto de la suite. El gestor vuelve a enlazar JCBV 1.5 cuando está instalado. Los perfiles de color y F8 se gestionan desde JCBV.
 
 Con JCBP activo, ejecuta **Validar.ps1** en Windows PowerShell. Si JCBV está activo, el validador selecciona la copia de la base de rendimiento y verifica su SHA-256 antes de simular Unity. Después puedes ejecutar **Validar.cmd** en JCBV. Son pruebas de código y de integración. **Resultados25.txt** registra las pruebas locales y **Banco-de-pruebas.md** describe la medición en partida.
 

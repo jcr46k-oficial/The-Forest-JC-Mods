@@ -25,16 +25,20 @@ try{
     Confirm-BVHash "$folder\BV.dll" $bvMap[$base]
     & $cs /nologo /target:exe /platform:x64 /optimize+ "/out:$folder\Verificar.exe" "/reference:$folder\Mono.Cecil.dll" "$bvRoot\Codigo\Verificar.cs"
     if($LASTEXITCODE){throw 'Error en Verificar.cs'}
-    & $cs /nologo /target:library /optimize+ "/out:$folder\Pruebas.dll" "/reference:$mock\JCBV.dll" "/reference:$m\Assembly-CSharp.dll" "/reference:$m\UnityEngine.dll" "$bvRoot\Codigo\Pruebas.cs"
+    & $cs /nologo /target:library /optimize+ /codepage:65001 "/out:$folder\Pruebas.dll" "/reference:$mock\JCBV.dll" "/reference:$m\Assembly-CSharp.dll" "/reference:$m\UnityEngine.dll" "/reference:$m\TheForest.Modding.dll" "$bvRoot\Codigo\Pruebas.cs"
     if($LASTEXITCODE){throw 'Error en Pruebas.cs'}
+    & $cs /nologo /target:exe /platform:x64 /optimize+ /codepage:65001 "/out:$folder\Sombras.exe" "$bvRoot\Codigo\PruebaSombras.cs" "$bvRoot\Codigo\Render.cs" "$bvRoot\Codigo\Mundo.cs"
+    if($LASTEXITCODE){throw 'Compilacion de sombreado'}
+    & "$folder\Sombras.exe"
+    if($LASTEXITCODE){throw 'Simulacion de sombreado'}
     foreach($profile in 'Base','NaturalLite','NaturalEnhanced','Experimental','Vanilla'){
-        [IO.File]::WriteAllText("$fx\JCBV.ini","Perfil=$profile")
+        [IO.File]::WriteAllText("$fx\JCBV.ini","Perfil=$profile`nMotor=2`nMundo=1`nQuitarDesenfoque=1`nQuitarBloom=1`nAlternarSombraLejana=1")
         & "$folder\Verificar.exe" $m $game "$folder\BV.dll" "$mock\JCBV.dll" "$folder\Pruebas.dll" $profile
         if($LASTEXITCODE){throw "Error en prueba $profile"}
     }
     Write-Host 'Pruebas .NET x64 superadas. No incluyen renderizado del juego.'
 }finally{
-    foreach($file in 'Verificar.exe','Pruebas.dll','BV.dll','Mono.Cecil.dll','TheForest_Data\Managed\JCBV.dll','JCBV-Better Visuals\JCBV.ini'){
+    foreach($file in 'Sombras.exe','Verificar.exe','Pruebas.dll','BV.dll','Mono.Cecil.dll','TheForest_Data\Managed\JCBV.dll','JCBV-Better Visuals\JCBV.ini'){
         [IO.File]::Delete((Join-Path $folder $file))
     }
     foreach($path in $fx,$mock,(Split-Path -Parent $mock),$folder){[IO.Directory]::Delete($path,$false)}

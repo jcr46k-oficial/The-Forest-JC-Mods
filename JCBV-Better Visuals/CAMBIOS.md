@@ -1,3 +1,27 @@
+# JCBV-Better Visuals 1.5
+
+- Mundo, vegetación, sombras, reflejos y luces ajustables con JCBP activo.
+- Escalado dinámico con comprobación de mejora y vuelta al nivel anterior.
+- Diagnóstico F8 ampliado y gestor de escritorio F6.
+
+# JCBV-Better Visuals 1.4
+
+Perfiles de carga gráfica, precarga del mundo y búfer de texturas ampliado. Consulta los ajustes en [la guía](LEEME.md).
+
+# JCBV-Better Visuals 1.3
+
+- FSR 1 con nitidez adaptativa y resolución interna ajustable. F9 vuelve a nativa.
+- TAA ajustado, oclusión ambiental de Amplify a media resolución y luz indirecta más fuerte en exteriores de día.
+- Generación experimental de un cuadro intermedio por par mediante estimación del movimiento por bloques. Activación manual con F10.
+- F8 indica resolución interna y de salida. Los FPS corresponden al motor.
+
+# JCBV-Better Visuals 1.2
+
+- Ajuste de luz, halo solar, niebla y brillo diurno para Natural Lite y los demás perfiles activos.
+- Reutilización de la tabla de color y del material de Sunshine. Se evita activar el efecto cuando la dispersión está anulada.
+- Dos modos reversibles para desenfoque, bloom y cadencia de la sombra lejana.
+- F8 muestra las dimensiones de la cámara, la exposición y el trabajo reutilizado.
+
 # JCBV-Better Visuals 1.1.1
 
 Actualización de compatibilidad con JC Mods 2.5. Se amplían las comprobaciones de la base y se adapta el enlace para conservar las optimizaciones de la atmósfera. Se verificaron en una copia las dos posiciones del interruptor de JCBP y la vuelta al original. El código de dibujo del panel y los perfiles son los de 1.1. Las secciones siguientes documentan las entregas previas.

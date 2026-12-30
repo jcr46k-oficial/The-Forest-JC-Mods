@@ -4,7 +4,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
-$bvRulesSha='692BF10A3B74A796F0CF1E37DE0FA565ACE94A2D318A0F37AA30C66B016DDA7C'
+$bvRulesSha='1B0CB49AE1C418522864A411ACE5C70C6EA6CBE48F6FCD6C613E57182F521B2D'
 $rules=Join-Path $PSScriptRoot 'Reglas.ps1'
 if((Get-FileHash -LiteralPath $rules -Algorithm SHA256).Hash -ne $bvRulesSha){throw 'Reglas de JCBV modificadas.'}
 . $rules
@@ -14,7 +14,7 @@ $game=Join-Path $managed 'Assembly-CSharp.dll'
 $runtime=Join-Path $managed 'JCBV.dll'
 $ini=Join-Path $bvRoot 'JCBV.ini'
 $manager=Join-Path $root 'JCMods\Gestionar.ps1'
-$oldManager=Join-Path $bvBackup 'Gestionar.25.ps1.bak'
+$oldManager=Join-Path $bvBackup 'Gestionar.25m.ps1.bak'
 function Show-BVState {
     $actual=Get-BVHash $game
     $base=Get-BVBase $actual
@@ -26,7 +26,7 @@ function Show-BVState {
     Confirm-BVHash (Join-Path $bvBackup "$base.bak") $base
     Confirm-BVHash $runtime $bvSha
     $setting=[IO.File]::ReadAllLines($ini) | Where-Object {$_ -match '^\s*Perfil\s*='} | Select-Object -Last 1
-    Write-Host "JCBV-Better Visuals 1.1.1 | $setting | DLL y respaldo verificados"
+    Write-Host "JCBV-Better Visuals 1.5 | $setting | DLL y respaldo verificados"
     Write-Host "Base $base"
     Write-Host "Juego $actual"
 }
@@ -44,7 +44,7 @@ function Set-BVProfile {
 }
 function Get-BVAdapter([string]$source) {
     $start=@'
-    # JCBV 1.1. Mantener la identidad logica del gestor y verificar aparte la imagen enlazada.
+    # JCBV 1.5. Mantener la identidad logica del gestor y verificar aparte la imagen enlazada.
     $bvModule=Join-Path $root 'JCBV-Better Visuals\Reglas.ps1'
     Assert-JCFile $bvModule '@RULE@'
     . $bvModule
@@ -56,7 +56,7 @@ function Get-BVAdapter([string]$source) {
         $bareGame=Join-Path $bvBackup "$installed.bak"
         Confirm-BVHash $bareGame $installed
         Confirm-BVHash (Join-Path $managed 'JCBV.dll') $bvSha
-        Write-Host 'JCBV-Better Visuals 1.1.1   instalado'
+        Write-Host 'JCBV-Better Visuals 1.5   instalado'
         if($Accion -in 'Restaurar','Anterior'){
             $visual=Join-Path $bvRoot 'Visual.ps1'
             Confirm-BVHash $visual '@VISUAL@'
@@ -120,7 +120,7 @@ function Invoke-BV {
     if([IO.File]::Exists($manager)){
         Confirm-BVFolder (Split-Path -Parent $manager)
         $found=Get-BVHash $manager
-        if($add -and $found -eq $bvManagerSha){Save-BVBackup $manager 'Gestionar.25.ps1.bak' $bvManagerSha}
+        if($add -and $found -eq $bvManagerSha){Save-BVBackup $manager 'Gestionar.25m.ps1.bak' $bvManagerSha}
         if([IO.File]::Exists($oldManager)){
             Confirm-BVHash $oldManager $bvManagerSha
             $text=(Get-BVAdapter $oldManager).Replace([string][char]13,'').Replace([string][char]10,([string][char]13+[char]10))

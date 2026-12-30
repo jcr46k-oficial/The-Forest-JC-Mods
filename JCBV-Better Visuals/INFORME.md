@@ -1,3 +1,32 @@
+# JCBV-Better Visuals 1.5
+
+La [guía de uso](LEEME.md) describe las opciones de rendimiento, sus límites y los contadores de F8. [Pruebas](PRUEBAS.md) detalla la validación con escenas simuladas. A continuación se conserva el historial técnico.
+
+# JCBV-Better Visuals 1.3
+
+La entrega conserva JCBP 2.5. El enlazador verifica 55 llamadas en 33 métodos. Los cambios de TAA y Amplify actúan al consumir los parámetros de la cámara principal. Se atenúa hasta un 38 % la intensidad de oclusión diurna, se limita el desenfoque de oclusión a una pasada y se recupera parte de la luz del suelo. La reducción de niebla y la exposición de JCBV 1.2 permanecen activas.
+
+Proyeccion.cs utiliza una textura de cámara y una cámara de presentación con máscara de dibujo vacía. Con Escalado=4, el nivel inicial es 85 %. Se reduce al promediar más de 18,9 ms durante dos ventanas de 1,2 s y se recupera al promediar menos de 17,4 ms durante cinco ventanas. Después de cambiar espera 7 segundos. Si no se puede preparar la ruta DX11, conserva la resolución nativa. F9 cambia el modo de la sesión.
+
+RenderDX incluye EASU y RCAS de [AMD FidelityFX Super Resolution 1](https://github.com/GPUOpen-Effects/FidelityFX-FSR), con el permiso y la atribución en los encabezados ffx_a.h y ffx_fsr1.h. El cálculo usa precisión de 32 bits. La interpolación es independiente. El proceso externo usa una segunda cola de presentación, compara bloques de 8 × 8 y pondera la mezcla según el error de coincidencia. La imagen interpolada se presenta antes de la más reciente. En pantallas de 60 Hz puede descartar entradas antiguas para mantener el ritmo. La captura y el cálculo comparten recursos con el juego.
+
+# JCBV-Better Visuals 1.2
+
+## Exteriores
+
+El perfil Natural Lite con cielo despejado y sol alto pasa de −0,0936 a −0,4086 EV de compensación. La corrección se reduce progresivamente con las nubes y la altura del sol. El factor de dispersión directa se anula en seco a plena luz. Con lluvia, Haze conserva un 34 % del resultado anterior. Solo se modifica la copia de la distancia atmosférica que consume el shader. Las reglas de visibilidad del juego, el clima, el plano lejano de la cámara y las distancias de dibujo se conservan.
+
+SunshineCamera.Update e ImageEffectOptimizer.Update pueden fijar estados opuestos para el mismo posprocesamiento. PostPass coordina esas decisiones y redirige OnPreCull a su rama nativa de limpieza. Durante la transición solar, SunMist suaviza la intensidad en las dos rutas de Sunshine. Se conserva el modo de diagnóstico de cascadas. OnEnable reutiliza su material si continúa válido. La ruta de dispersión contiene cinco llamadas a Blit y tres reservas temporales. Su coste real depende del estado del juego.
+
+## Rendimiento
+
+- En ImageEffectOptimizer solo se escriben exposición y contraste en el bloque de gradación intervenido. La exposición se aplica mediante un parámetro independiente. La LUT se conserva si el contraste coincide y no había una invalidación pendiente. La comprobación de textura válida del juego sigue activa.
+- Los controles de bloom y desenfoque afectan a la cámara principal. Se evita preparar las cadenas de posprocesamiento correspondientes. Las cámaras auxiliares conservan la decisión nativa.
+- FarShadowCascade puede reutilizar una textura y su matriz mundial durante un solo cuadro. Se comprueban cámara, textura, tiempo, tamaño, posición, campo visual, orientación y los 16 elementos de la matriz. Se conserva el envío de la matriz y la textura al shader. Las cascadas cercanas y el número de cascadas permanecen intactos.
+- Se comprueban 39 llamadas a JCBV y 25 métodos. Las mejoras de esta entrega están en la capa visual para poder retirarla con independencia de JCBP 2.5.
+
+Los informes que siguen describen versiones anteriores.
+
 # JCBV-Better Visuals 1.1.1
 
 Actualización de compatibilidad con JC Mods 2.5. Se amplían las comprobaciones de la base y se adapta el enlace para conservar las optimizaciones de la atmósfera. Se verificaron en una copia las dos posiciones del interruptor de JCBP y la vuelta al original. El código de dibujo del panel y los perfiles son los de 1.1. Las secciones siguientes documentan las entregas previas.

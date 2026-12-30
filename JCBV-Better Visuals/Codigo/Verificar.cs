@@ -62,7 +62,7 @@ class Verificar {
             checks++;
         }
      }
-     if(count!=15||links!=23||prior.Length!=b.GetTypes().Sum(t=>t.Methods.Count))throw new Exception("Enlaces");
+     if(count!=56||links!=106||prior.Length!=b.GetTypes().Sum(t=>t.Methods.Count))throw new Exception("Enlaces");
      foreach(var t in lib.GetTypes())foreach(var f in t.GetMethods(BindingFlags.Static|BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public|BindingFlags.DeclaredOnly))
           RuntimeHelpers.PrepareMethod(f.MethodHandle);
      if(!baseline)Console.WriteLine("JIT .NET x64 OK | "+count+" metodos + biblioteca | "+links+" enlaces | "+checks+" cuerpos externos del mismo tamano");

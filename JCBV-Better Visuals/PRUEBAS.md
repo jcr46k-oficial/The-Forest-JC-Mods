@@ -1,3 +1,25 @@
+# JCBV 1.5
+
+Validar.ps1 comprueba el enlace de 106 llamadas en 56 métodos y ejecuta pruebas de los cuatro perfiles en .NET x64. La simulación de 600 cuadros con cámara estable reutilizó 300 actualizaciones de sol y 300 de agua. Se comprueban cambios de cámara, textura, resolución, movimiento, zoom, entradas y salidas de cueva, visibilidad, el panel y la respuesta del escalado a cargas sostenidas y picos aislados.
+
+Se verificó la activación y desactivación de JCBP y la reinstalación de JCBV en una copia. Estas pruebas no miden los FPS reales ni la calidad visual.
+
+# JCBV 1.3
+
+Validar.cmd incluye comprobaciones de TAA, oclusión y adaptación a tiempos de cuadro simulados. Se comprobó la instalación y desinstalación sobre una copia de JC Mods 2.5.
+
+PruebaDX.c comprueba los tres tamaños de escalado a 1600 × 900, color uniforme e interpolación de un patrón que se desplaza 8 píxeles. El punto medio esperado está a 4 píxeles. Las pruebas pasaron con el dispositivo Direct3D 11 y con WARP. Fotogramas.exe test usa una ventana de prueba propia de 640 × 360 para comprobar la captura y la presentación.
+
+Estas pruebas no miden FPS jugables. Al comparar en el mismo lugar, usa F8 y F9. Observa también las hojas al girar, la lectura del HUD, el horizonte y las sombras. Prueba F10 por separado.
+
+# Validación de JCBV 1.2
+
+Validar.cmd verifica en una copia los enlaces del juego y ejecuta el código administrado con las llamadas nativas de Unity aisladas. Cada perfil recorre 18.009 estados de iluminación y clima. También se prueban la cámara principal, una auxiliar, el contraste, la exposición, los cambios de perfil y las transiciones solares.
+
+La simulación independiente de la sombra lejana usa el mismo Render.cs con cámaras y texturas de prueba. La secuencia estable de 600 cuadros da 300 dibujos y 300 reutilizaciones. Otros 15 casos comprueban cuándo se debe descartar la textura. La proporción en partida varía con el movimiento y la luz.
+
+Para comparar los modos, usa el mismo punto de guardado, encuadre, clima y resolución. Espera a que termine la carga. Mide al menos 60 segundos por modo con F8, incluyendo un giro y una caminata. Para 60 FPS el objetivo es 16,67 ms por cuadro. Revisa también el 1 % bajo, sombras, cielo frente al sol, lluvia, agua y entradas de cueva. Los datos del simulador no miden los FPS de una partida.
+
 # Validación de la pantalla de diagnóstico 1.1
 
 Se comprobó la compilación contra las bibliotecas locales de Unity, el enlace y la preparación JIT en .NET x64 de los métodos de instancia y estáticos. Validar.cmd incluye la prueba del historial con intervalos sintéticos a 60 y 30 FPS y tres pausas de 100 ms. Una simulación local del ciclo de la interfaz comprobó apertura, cambio de vista, cierre, pérdida de cámara, liberación de objetos y límites de dibujo con alturas de 600, 720, 900, 1080 y 2160 píxeles. La simulación no evalúa la imagen final, los conflictos de teclas que añadan terceros ni el rendimiento real de Unity.

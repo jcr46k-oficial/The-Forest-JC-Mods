@@ -2,9 +2,10 @@ JCMIC-More item Cap.
 
 Activa el multiplicador con 2x.cmd, 3x.cmd o 5x.cmd, con el juego cerrado.
 Activar.cmd usa 5x si JCMIC estaba apagado. Estado.cmd comprueba el ajuste.
-Se mantienen las 44 pilas de Backpack y se añaden cuatro tipos de objetos.
+Se mantienen las 44 pilas de Backpack y se añaden cinco tipos de objetos.
 
                                  Base      2x      3x      5x
+Booze                               7      14      21      35
 Dinamita                            5      10      15      25
 Bombas temporizadas                 5      10      15      25
 Cócteles molotov                    9      18      27      45

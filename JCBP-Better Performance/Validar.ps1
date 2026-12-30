@@ -11,7 +11,7 @@ function Confirm-Input($file,$expected){
 }
 # If JCBV is linked, exercise the exact pre-visual assembly verified by its installer.
 $bare='2EF1CA3222971165F9036953E1B0C2924D472ED26C15D519BD408CE662AFB4F3'
-if((Get-FileHash -LiteralPath $game -Algorithm SHA256).Hash -eq 'C7DFCA23A6EEB8860237695618A6036F83861A65EAAD77A8197ACEC291185097'){
+if((Get-FileHash -LiteralPath $game -Algorithm SHA256).Hash -eq '0192621667E4D7F615112E2E166E4DC1CC521E370C09C0E05D606BB8BFDD9EE5'){
     $game=Join-Path $root "JCBV-Better Visuals\Respaldo\$bare.bak"
     Write-Host 'JCBV activo. Se prueba la base verificada de JCBP. Usa Validar.cmd de JCBV para probar tambien el enlace visual.'
 }

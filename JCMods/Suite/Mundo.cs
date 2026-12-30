@@ -71,6 +71,15 @@ public static partial class JCPlay {
     }
     static readonly System.Collections.Generic.List<Supply> supplies=new System.Collections.Generic.List<Supply>();
     static float nextSupply;
+    // Unity invokes pickup selection on the main thread. Clear before any callbacks.
+    static readonly System.Collections.Generic.List<TheForest.Items.World.PickUp> pickupBuffer =
+        new System.Collections.Generic.List<TheForest.Items.World.PickUp>(4);
+    static bool SinglePickup(GameObject target){
+        try{
+            target.GetComponentsInChildren<TheForest.Items.World.PickUp>(true,pickupBuffer);
+            return pickupBuffer.Count==1;
+        }finally{pickupBuffer.Clear();}
+    }
     static bool CommonSupply(int id){
         switch(id){
             case 175: case 33: case 36: case 54: case 79: case 109:
@@ -90,7 +99,7 @@ public static partial class JCPlay {
         if(!obj || !obj.activeInHierarchy || !p.transform.IsChildOf(obj.transform))return false;
         var body=p.GetComponentInParent<Rigidbody>();
         if(body && !body.isKinematic)return false;
-        if(obj.GetComponentsInChildren<TheForest.Items.World.PickUp>(true).Length!=1)return false;
+        if(!SinglePickup(obj))return false;
         p.GrabExit();
         p.Used=true;
         obj.SetActive(false);

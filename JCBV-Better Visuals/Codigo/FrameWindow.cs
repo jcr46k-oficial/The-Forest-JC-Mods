@@ -8,7 +8,7 @@ namespace JCBV {
         int cursor, batch;
         float seconds,peak;
         internal int count;
-        internal float fps, ms, low;
+        internal float fps, ms, low,p95;
         internal bool Add(float dt) {
             if(!(dt>0)||float.IsInfinity(dt))return false;
             float val=dt*1000f;
@@ -26,6 +26,7 @@ namespace JCBV {
             if(count>=100){
                 Array.Copy(samples,scratch,count);
                 Array.Sort(scratch,0,count);
+                p95=scratch[(count*95+99)/100-1];
                 int tail=(count+99)/100;
                 float total=0f;
                 for(int i=0;i<tail;i++)total+=scratch[count-1-i];

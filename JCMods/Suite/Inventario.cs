@@ -1,7 +1,7 @@
 using System;
 using TheForest.Items;
 public static partial class JCPlay {
-    static readonly int[] extended={29,31,41,43,49,53,54,56,57,67,68,71,82,89,92,94,97,98,99,100,109,112,113,114,115,116,126,129,131,132,137,144,175,178,204,206,211,212,213,262,275,276,277,278,292,293,301,307};
+    static readonly int[] extended={29,31,37,41,43,49,53,54,56,57,67,68,71,82,89,92,94,97,98,99,100,109,112,113,114,115,116,126,129,131,132,137,144,175,178,204,206,211,212,213,262,275,276,277,278,292,293,301,307};
     static readonly bool[] allowed=Whitelist();
     static bool[] Whitelist(){bool[] a=new bool[308];foreach(int id in extended)a[id]=true;return a;}
     static int Cap(int raw,int id,int factor){

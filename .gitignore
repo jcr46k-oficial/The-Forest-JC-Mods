@@ -32,3 +32,8 @@ obj/
 /JCBV-Better Visuals/Compilacion-*/
 /JCBV-Better Visuals/*.csv
 /JCBV-Better Visuals/*.png
+
+# Componentes distribuidos con F6 y FSR 1.
+!/JCMods/PanelJC.exe
+!/JCBV-Better Visuals/Bin/Fotogramas.exe
+!/JCBV-Better Visuals/Bin/JCRender.dll
